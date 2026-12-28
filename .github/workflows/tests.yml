@@ -21,4 +21,4 @@ jobs:
           node-version: 24
       - run: npm ci --ignore-scripts
       - run: npx playwright install --with-deps chromium firefox --only-shell
-      - run: npm test -- --browser=chromium --browser=firefox
+      - run: npm test

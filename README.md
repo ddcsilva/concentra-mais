@@ -61,7 +61,7 @@ Use Node.js 24, npm and Python 3 from the repository root. The test runner start
 ```sh
 npm ci
 npx playwright install chromium firefox --only-shell
-npm test -- --browser=chromium --browser=firefox
+npm test
 ```
 
 On Linux hosts missing browser libraries, use `npx playwright install --with-deps chromium firefox --only-shell` for the installation step. To contribute, open an issue or submit a pull request with a reproducible example and the relevant tests.
