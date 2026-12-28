@@ -19,6 +19,7 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: 24
+      - run: sha256sum -c sons/lofi/SHA256SUMS
       - run: npm ci --ignore-scripts
       - run: npx playwright install --with-deps chromium firefox --only-shell
       - run: npm test

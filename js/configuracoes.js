@@ -14,12 +14,13 @@ const CONFIGURACOES = {
     pausar: "sons/pause.wav",
     termino: "sons/finish.mp3",
   },
-  caminhosMusicas: [
-    "sons/music1.mp3",
-    "sons/music2.mp3",
-    "sons/music3.mp3",
-    "sons/music4.mp3",
-    "sons/music5.mp3",
-    "sons/music6.mp3",
+  // Volumes relativos à faixa mais suave, medidos com EBU R128.
+  musicas: [
+    { caminho: "sons/lofi/calm-currents.mp3", volume: 0.319 },
+    { caminho: "sons/lofi/tokyo-sunset.mp3", volume: 0.338 },
+    { caminho: "sons/lofi/lucid.mp3", volume: 0.186 },
+    { caminho: "sons/lofi/peaceful-drift.mp3", volume: 0.350 },
+    { caminho: "sons/lofi/waiting-around.mp3", volume: 0.199 },
+    { caminho: "sons/lofi/down-time.mp3", volume: 0.192 },
   ],
 };

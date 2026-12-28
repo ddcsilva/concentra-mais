@@ -1,15 +1,19 @@
 class ReprodutorMusica {
   constructor(aoFalhar) {
     this.aoFalhar = aoFalhar;
-    this.faixas = CONFIGURACOES.caminhosMusicas;
+    this.faixas = CONFIGURACOES.musicas;
     this.audio = new Audio();
+    this.tentativa = 0;
     this.audio.preload = "none";
     this.audio.loop = true;
-    this.audio.volume = 0.35;
-    this.audio.src = this.faixas[0];
+    this.selecionar(this.faixas[0]);
     this.restantes = this.faixas.slice(1);
-    this.atual = this.faixas[0];
-    this.tentativa = 0;
+  }
+
+  selecionar(faixa) {
+    this.atual = faixa;
+    this.audio.volume = faixa.volume;
+    this.audio.src = faixa.caminho;
   }
 
   async tocar() {
@@ -37,8 +41,7 @@ class ReprodutorMusica {
       this.restantes = this.faixas.filter((faixa) => faixa !== this.atual);
     }
     const indice = Math.floor(Math.random() * this.restantes.length);
-    this.atual = this.restantes.splice(indice, 1)[0];
-    this.audio.src = this.atual;
+    this.selecionar(this.restantes.splice(indice, 1)[0]);
     this.tocar();
   }
 }

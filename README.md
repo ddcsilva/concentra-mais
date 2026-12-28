@@ -23,7 +23,7 @@ ConcentraMais is a Pomodoro timer with a Brazilian Portuguese interface. Work in
 | Descanso Longo | 15 min | No |
 
 1. Choose **Foco** and press **Iniciar**. The ring fills as time passes. The browser tab shows the remaining time.
-2. Turn on **Música** to play a looping track. The shuffle button switches between six tracks. **Pausar** pauses both music and timer. Choose **Retomar** to continue or **Reiniciar** to start over.
+2. Turn on **Música** to play a looping track. The shuffle button switches between six lo-fi tracks by HoliznaCC0. **Pausar** pauses both music and timer. Choose **Retomar** to continue or **Reiniciar** to start over.
 3. At `00:00`, choose a break and press **Iniciar**. The next session starts only when you choose it.
 4. Open the chart to see today's focus time, the last seven days, streaks and lifetime totals. **Exportar JSON** downloads your records. **Resetar** asks for confirmation before clearing them.
 
@@ -50,7 +50,7 @@ Open [http://127.0.0.1:8000](http://127.0.0.1:8000). Select **Descanso Curto** a
 - **Storage limits.** History belongs to the current browser profile and site origin. If the browser blocks storage or existing records cannot be read, a warning appears and new results stay in memory. Export them before leaving the tab.
 - **Interface.** HTML dialogs handle keyboard focus and Escape. CSS adapts the layout and colors to the screen and selected mode. The page loads its scripts, icons, font and audio locally, with no build step or backend.
 
-To customize durations in seconds, messages or audio paths, edit [js/configuracoes.js](js/configuracoes.js). Keep the duration labels in the help dialog and the tests in sync. Place any additional licensed tracks in [sons](sons/) and add their paths to `caminhosMusicas`.
+To customize durations in seconds, messages or audio paths, edit [js/configuracoes.js](js/configuracoes.js). Keep the duration labels in the help dialog and the tests in sync. For a new track, add the file to [sons/lofi](sons/lofi/), set its path and playback volume in `musicas`, and record its source, license and checksum below.
 
 ## Tests
 
@@ -73,15 +73,28 @@ For Safari, run the [Safari smoke test](https://github.com/ddcsilva/ConcentraMai
 [Danilo Silva](https://github.com/ddcsilva) developed ConcentraMais as an educational portfolio project. The [first layout](https://github.com/ddcsilva/ConcentraMais/blob/6076423/src/index.html) describes its educational purpose, and the [original README](https://github.com/ddcsilva/ConcentraMais/blob/c0872ff/README.md) documents the initial timer and music controls. The repository history identifies no specific course, tutorial or article as its source.
 
 - The Pomodoro Technique was created by Francesco Cirillo.
-- The [earlier project documentation](https://github.com/ddcsilva/ConcentraMais/blob/f503d0a/README.md) credits [Pixabay](https://pixabay.com/) for the music. See the [music credits and license evidence](#music-credits-and-license-evidence) below.
+- [HoliznaCC0](https://freemusicarchive.org/music/holiznacc0/) created the [six lo-fi tracks](#music-credits-and-license-evidence).
 - [Montserrat](https://github.com/JulietaUla/Montserrat) is bundled via [Fontsource](https://fontsource.org/fonts/montserrat) under the [SIL Open Font License](fontes/OFL.txt). Earlier versions used Google Fonts and Font Awesome.
 
 [Danilo Silva on LinkedIn](https://www.linkedin.com/in/ddcsilva/) · [MIT license for the code](LICENSE)
 
 ## Music credits and license evidence
 
-**`sons/music1.mp3`** matches [Lofi Study – Calm Peaceful Chill Hop by FASSounds](https://pixabay.com/music/beats-lofi-study-calm-peaceful-chill-hop-112191/) on Pixabay (track 112191). The [original filename](https://github.com/ddcsilva/ConcentraMais/commit/72abb7b) was `lofi-study.mp3`. Its SHA-256 matches the [public file inventory](https://github.com/BlockChain-BigBrain/AI/blob/7ddd36f6abcd0bfe0e04a3d5fe73b6d7618bfab8/api/runtime/premusic_lock300_preparation.json) entry for that artist, title and track ID.
+All six background tracks come from [Public Domain Lofi](https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/) by HoliznaCC0. Each title links to its individual Free Music Archive page, where the artist lists the [CC0 1.0 Universal public domain dedication](https://creativecommons.org/publicdomain/zero/1.0/). This dedication applies to the music separately from the MIT license for the code.
 
-**`sons/music2.mp3` through `sons/music6.mp3`** entered the repository under generic names. The files contain no artist, title or license tags. The individual tracks and their license terms remain unverified.
+| Track and license record | Local file | FMA ID |
+| --- | --- | ---: |
+| [Calm Currents](https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/calm-currents-lofi-relax-calm/) | `sons/lofi/calm-currents.mp3` | 265835 |
+| [Tokyo Sunset](https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/tokyo-sunset-lofi-peaceful-soft/) | `sons/lofi/tokyo-sunset.mp3` | 243305 |
+| [Lucid](https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/lucid-lofi-dreamy-chill/) | `sons/lofi/lucid.mp3` | 243512 |
+| [Peaceful Drift](https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/peaceful-drift-lofi-nostalgic-calm/) | `sons/lofi/peaceful-drift.mp3` | 265836 |
+| [Waiting Around](https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/waiting-around-lofi-calm/) | `sons/lofi/waiting-around.mp3` | 238388 |
+| [Down Time](https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/down-time-lofi-peaceful-mp3/) | `sons/lofi/down-time.mp3` | 275832 |
 
-The [Pixabay Content License summary](https://pixabay.com/service/license-summary/) describes current conditions, including restrictions on standalone distribution. No original download certificates were located for these six tracks. The software's MIT license does not grant rights to the music.
+The MP3 files retain their original audio and metadata. The player adjusts volume at playback to reduce loudness changes when switching tracks. To verify the local files against the [recorded SHA-256 checksums](sons/lofi/SHA256SUMS), run this command from the repository root.
+
+```sh
+sha256sum -c sons/lofi/SHA256SUMS
+```
+
+[Earlier versions](https://github.com/ddcsilva/ConcentraMais/blob/7011ea3/README.md#music-credits-and-license-evidence) credited Pixabay and FASSounds. Those files are no longer part of the current playlist. The timer's start, pause and finish cues are separate from these tracks.

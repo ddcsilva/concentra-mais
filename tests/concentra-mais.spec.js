@@ -169,9 +169,20 @@ test("diálogos pelo teclado e layout em tela estreita", async ({ page }) => {
 });
 
 test("troca as seis faixas sem repetição e retoma a música após pausa", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.reproducoes = [];
+    window.Audio = class extends Audio {
+      constructor(...args) {
+        super(...args);
+        this.addEventListener("playing", () => {
+          if (this.currentSrc.includes("/sons/lofi/")) window.reproducoes.push(this.currentSrc);
+        });
+      }
+    };
+  });
   const faixas = new Set();
   page.on("request", (req) => {
-    if (/music\d\.mp3$/.test(req.url())) faixas.add(req.url());
+    if (/\/sons\/lofi\/[^/]+\.mp3$/.test(req.url())) faixas.add(req.url());
   });
   await page.goto("/");
   expect(faixas.size).toBe(0);
@@ -179,12 +190,15 @@ test("troca as seis faixas sem repetição e retoma a música após pausa", asyn
   await page.getByRole("switch").press("Space");
   for (let i = 1; i <= 6; i++) {
     if (i > 1) await page.click("#botao-shuffle");
-    await expect.poll(() => faixas.size).toBe(i);
+    await expect.poll(() => page.evaluate(() => new Set(window.reproducoes).size)).toBe(i);
+    expect(faixas.size).toBe(i);
   }
   await page.click("#iniciar-pausar");
   await expect(page.getByRole("switch")).toBeDisabled();
+  const antes = await page.evaluate(() => window.reproducoes.length);
   await page.click("#iniciar-pausar");
   await expect(page.getByRole("switch")).toBeChecked();
+  await expect.poll(() => page.evaluate(() => window.reproducoes.length)).toBeGreaterThan(antes);
 });
 
 test("solicita permissão apenas quando o usuário ativa o sino", async ({ page }) => {
@@ -212,7 +226,7 @@ test("solicita permissão apenas quando o usuário ativa o sino", async ({ page 
 });
 
 test("a falha na reprodução não bloqueia o relógio", async ({ page }) => {
-  await page.route("**/sons/music*.mp3", (route) => route.abort());
+  await page.route("**/sons/lofi/*.mp3", (route) => route.abort());
   await page.goto("/");
   await page.click("#iniciar-pausar");
   await page.getByRole("switch").press("Space");
