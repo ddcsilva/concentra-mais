@@ -1,59 +1,112 @@
-/* ============================
-   MODAL E OVERLAY
-   ============================ */
-
-.modal {
-  display: none;
-  position: fixed;
-  z-index: 1000;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  overflow: auto;
-  background-color: var(--sombra-modal);
-  align-items: center;
-  justify-content: center;
-}
-
-.modal-conteudo {
-  background-color: #fefefe;
+dialog {
   margin: auto;
-  padding: var(--espacamento-grande);
-  border: 1px solid #888;
-  width: 80%;
-  max-width: 500px;
-  border-radius: var(--raio-borda-grande);
-  color: #333;
-  font-family: var(--fonte-principal);
-  text-align: left;
-  line-height: 1.6;
-  position: relative;
+  color: var(--texto);
+  width: min(94vw, 530px);
+  max-height: 94svh;
+  overscroll-behavior: contain;
 }
 
-.modal-conteudo h2,
-.modal-conteudo h3 {
-  margin-top: 0;
-  margin-bottom: var(--espacamento-medio);
-  color: var(--cor-primaria);
+dialog::backdrop {
+  background: #030619c9;
+  backdrop-filter: blur(6px);
 }
 
-.modal-conteudo p {
-  margin-bottom: var(--espacamento-pequeno);
-}
-
-/* === BOTÃO FECHAR === */
 .fechar {
-  color: #aaa;
   float: right;
-  font-size: 28px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: color var(--transicao-rapida);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+h2 {
+  font-size: clamp(1.1rem, 5vw, 1.4rem);
+  line-height: 40px;
+}
+dialog p:not(:empty),
+ol {
+  margin-top: 16px;
+}
+ol {
+  padding-left: 22px;
+}
+ol li + li {
+  margin-top: 8px;
+}
+#aviso-dados {
+  color: #ffe990;
 }
 
-.fechar:hover,
-.fechar:focus {
-  color: var(--cor-primaria);
-  text-decoration: none;
+h3 {
+  margin: 20px 0 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--suave);
+}
+
+dl {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  text-align: center;
+}
+
+.geral {
+  grid-template-columns: repeat(2, 1fr);
+  margin-bottom: 22px;
+}
+
+dl div,
+#grafico-semana {
+  padding: 12px 6px;
+  background: #ffffff0c;
+  border-radius: 12px;
+}
+
+dl div {
+  display: grid;
+  align-content: space-between;
+  gap: 4px;
+}
+dt {
+  font-size: 0.8rem;
+  color: var(--suave);
+}
+dd {
+  font-weight: 700;
+  font-size: 1.15rem;
+  overflow-wrap: anywhere;
+}
+#resetar-estatisticas {
+  color: #ffb0b7;
+}
+
+#grafico-semana {
+  display: flex;
+  list-style: none;
+  align-items: end;
+  text-align: center;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+#grafico-semana li {
+  flex: 1;
+}
+#grafico-semana span {
+  display: block;
+  width: min(58%, 28px);
+  min-height: 2px;
+  background: var(--destaque);
+  border-radius: 5px 5px 0 0;
+  margin: 4px auto;
+}
+
+@media (max-width: 400px) {
+  dl {
+    gap: 4px;
+  }
+  dt {
+    font-size: 0.74rem;
+  }
+  dd {
+    font-size: 0.96rem;
+  }
 }

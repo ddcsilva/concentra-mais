@@ -1,91 +1,45 @@
 class GerenciadorNotificacoes {
-  constructor() {
-    this.permissaoNotificacao = null;
-    this.inicializarPermissoes();
+  constructor(botao, avisar) {
+    this.botao = botao;
+    this.avisar = avisar;
+    this.ativo = false;
+    if (!window.isSecureContext || !window.Notification) return;
+    botao.hidden = false;
+    botao.addEventListener("click", () => this.alternar());
   }
 
-  async inicializarPermissoes() {
-    // Verificar se o navegador suporta notificações
-    if (!("Notification" in window)) {
-      console.warn("Este navegador não suporta notificações");
-      return;
-    }
-
-    // Verificar permissão atual
-    this.permissaoNotificacao = Notification.permission;
-
-    // Se ainda não foi decidido, pedir permissão
-    if (this.permissaoNotificacao === "default") {
+  async alternar() {
+    if (this.ativo) {
+      this.ativo = false;
+    } else {
       try {
-        this.permissaoNotificacao = await Notification.requestPermission();
-      } catch (erro) {
-        console.warn("Erro ao solicitar permissão para notificações:", erro);
+        if (Notification.permission === "default") await Notification.requestPermission();
+        this.ativo = Notification.permission === "granted";
+      } catch {
+        this.ativo = false;
+      }
+      if (!this.ativo) {
+        this.avisar("Permita notificações nas configurações do navegador para receber alertas.");
+        return;
       }
     }
+    this.botao.setAttribute("aria-pressed", String(this.ativo));
+    this.avisar(this.ativo ? "Notificações ativadas nesta aba." : "Notificações desativadas.");
   }
 
-  mostrarNotificacao(titulo, opcoes = {}) {
-    // Verificar se temos permissão
-    if (this.permissaoNotificacao !== "granted") {
-      console.warn("Permissão para notificações não concedida");
-      return;
-    }
-
+  notificar(mensagem) {
+    if (!this.ativo) return;
     try {
-      const opcoesNotificacao = {
+      const alerta = new Notification("ConcentraMais", {
+        body: mensagem,
         icon: "imagens/favicon.ico",
-        badge: "imagens/favicon.ico",
-        silent: false,
-        requireInteraction: true,
-        ...opcoes,
-      };
-
-      const notificacao = new Notification(titulo, opcoesNotificacao);
-
-      // Auto-fechar após 5 segundos se o usuário não interagir
-      setTimeout(() => {
-        notificacao.close();
-      }, 5000);
-
-      return notificacao;
-    } catch (erro) {
-      console.warn("Erro ao mostrar notificação:", erro);
-    }
-  }
-
-  notificarFimSessaoFoco() {
-    this.mostrarNotificacao("🎯 Sessão de Foco Concluída!", {
-      body: "Parabéns! Você completou 25 minutos de foco. Hora de descansar! 😌",
-      tag: "fim-foco",
-    });
-  }
-
-  notificarFimDescanso(tipoDescanso) {
-    const mensagens = {
-      "descanso-curto": {
-        titulo: "⚡ Descanso Curto Finalizado!",
-        corpo: "5 minutos de descanso terminaram. Hora de voltar ao foco! 💪",
-      },
-      "descanso-longo": {
-        titulo: "🌟 Descanso Longo Finalizado!",
-        corpo: "15 minutos de descanso terminaram. Você está renovado para focar! 🚀",
-      },
-    };
-
-    const mensagem = mensagens[tipoDescanso];
-    if (mensagem) {
-      this.mostrarNotificacao(mensagem.titulo, {
-        body: mensagem.corpo,
-        tag: `fim-${tipoDescanso}`,
+        tag: "concentraMais-fim",
       });
+      setTimeout(() => alerta.close(), 5000);
+    } catch {
+      this.ativo = false;
+      this.botao.setAttribute("aria-pressed", "false");
+      this.avisar(mensagem + " O navegador não pôde exibir a notificação.");
     }
-  }
-
-  obterStatusPermissao() {
-    return this.permissaoNotificacao;
-  }
-
-  temPermissao() {
-    return this.permissaoNotificacao === "granted";
   }
 }

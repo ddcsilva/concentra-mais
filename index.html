@@ -1,37 +1,28 @@
-<!DOCTYPE html>
-<html lang="pt-br" data-modo="foco">
+<!doctype html>
+<html lang="pt-BR" data-modo="foco">
   <head>
-    <!-- Meta informações básicas -->
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="ConcentraMais - Aplicativo Pomodoro para melhorar sua produtividade e foco. Técnica comprovada de gerenciamento de tempo." />
-    <meta name="keywords" content="pomodoro, produtividade, foco, temporizador, concentração, trabalho" />
-    <meta name="author" content="Danilo" />
-
-    <!-- Meta tags para redes sociais -->
-    <meta property="og:title" content="ConcentraMais - Pomodoro Timer" />
-    <meta property="og:description" content="Melhore sua produtividade com a técnica Pomodoro" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src 'none'"
+    />
+    <meta
+      name="description"
+      content="Temporizador Pomodoro com música, pausas e histórico de foco salvo no navegador."
+    />
+    <meta name="author" content="Danilo Silva" />
+    <meta property="og:title" content="ConcentraMais — Timer Pomodoro" />
+    <meta
+      property="og:description"
+      content="Alterne entre foco e descanso e acompanhe seu tempo de concentração."
+    />
     <meta property="og:type" content="website" />
-
-    <title>ConcentraMais - Timer Pomodoro</title>
-
-    <!-- Ícones e fontes -->
-    <link rel="shortcut icon" href="imagens/favicon.ico" type="image/x-icon" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet" />
-    <script src="https://kit.fontawesome.com/e70617fbb4.js" crossorigin="anonymous"></script>
-
-    <!-- Estilos CSS organizados em módulos -->
-    <link rel="stylesheet" href="css/variaveis.css" />
+    <title>ConcentraMais — Timer Pomodoro</title>
+    <link rel="icon" href="imagens/favicon.ico" />
     <link rel="stylesheet" href="css/base.css" />
-    <link rel="stylesheet" href="css/layout.css" />
     <link rel="stylesheet" href="css/componentes.css" />
     <link rel="stylesheet" href="css/modal.css" />
-    <link rel="stylesheet" href="css/estatisticas.css" />
-    <link rel="stylesheet" href="css/responsivo.css" />
-
-    <!-- Scripts JavaScript organizados em módulos -->
     <script src="js/configuracoes.js" defer></script>
     <script src="js/utilitarios.js" defer></script>
     <script src="js/gerenciador-sons.js" defer></script>
@@ -42,323 +33,168 @@
     <script src="js/controlador-interface.js" defer></script>
     <script src="js/aplicacao-principal.js" defer></script>
   </head>
-
   <body>
-    <!-- ===== APLICAÇÃO PRINCIPAL ===== -->
-    <div class="aplicativo" role="main">
-
-      <!-- ===== CABEÇALHO ===== -->
-      <header class="cabecalho">
-        <h1 class="titulo">ConcentraMais</h1>
-        <nav aria-label="Ações do aplicativo">
-          <button
-            class="botao-estatisticas"
-            id="botao-estatisticas"
-            type="button"
-            title="Ver suas estatísticas de produtividade"
-            aria-label="Abrir estatísticas"
-          >
-            <i class="fas fa-chart-bar" aria-hidden="true"></i>
-          </button>
-        </nav>
+    <div class="aplicativo">
+      <header>
+        <h1>
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <circle cx="12" cy="14" r="8.5" />
+            <path d="M10 2h4m-2 0v3m6 3 2-2m-8 8 3-4" />
+          </svg>
+          ConcentraMais
+        </h1>
+        <button
+          id="notificacoes"
+          aria-label="Notificações de término"
+          title="Notificações de término"
+          aria-pressed="false"
+          hidden
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M5 10a7 7 0 0 1 14 0q0 5 2 7H3q2-2 2-7m5 10q2 3 4 0" />
+          </svg>
+        </button>
+        <button
+          id="botao-estatisticas"
+          aria-label="Abrir estatísticas"
+          title="Estatísticas"
+          aria-haspopup="dialog"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M3 20h18M6 16V9m6 7V4m6 12v-5" />
+          </svg>
+        </button>
+        <button
+          id="info-icon"
+          aria-label="Informações sobre Pomodoro"
+          title="Como usar"
+          aria-haspopup="dialog"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M9.4 9a2.7 2.7 0 1 1 4 2.4Q12 12 12 13.5M12 17v.1" />
+          </svg>
+        </button>
       </header>
 
-      <!-- ===== BANNER DESCRITIVO ===== -->
-      <section class="banner" aria-labelledby="banner-titulo">
-        <h2 id="banner-titulo" class="frase">
-          Aprimore sua eficiência,<br />
-          <strong>concentre-se no essencial</strong>.
-        </h2>
-      </section>
-
-      <!-- ===== TEMPORIZADOR PRINCIPAL ===== -->
-      <section class="secao-temporizador" aria-labelledby="temporizador-titulo">
-        <h2 id="temporizador-titulo" class="sr-only">Temporizador Pomodoro</h2>
-
-        <div class="cartao">
-          <!-- Botão de ajuda -->
-          <button
-            class="info-icon"
-            id="info-icon"
-            type="button"
-            title="Aprenda sobre a técnica Pomodoro"
-            aria-label="Informações sobre Pomodoro"
-          >
-            <i class="fas fa-question-circle" aria-hidden="true"></i>
-          </button>
-
-          <!-- Menu de modos -->
-          <nav aria-label="Modos do temporizador">
-            <ul class="menu-cartao" role="tablist">
-              <li role="none">
-                <button
-                  class="botao botao-foco selecionado"
-                  data-modo="foco"
-                  type="button"
-                  role="tab"
-                  aria-selected="true"
-                  aria-controls="temporizador-display"
-                >
-                  Foco
-                </button>
-              </li>
-              <li role="none">
-                <button
-                  class="botao botao-descanso-curto"
-                  data-modo="descanso-curto"
-                  type="button"
-                  role="tab"
-                  aria-selected="false"
-                  aria-controls="temporizador-display"
-                >
-                  Descanso Curto
-                </button>
-              </li>
-              <li role="none">
-                <button
-                  class="botao botao-descanso-longo"
-                  data-modo="descanso-longo"
-                  type="button"
-                  role="tab"
-                  aria-selected="false"
-                  aria-controls="temporizador-display"
-                >
-                  Descanso Longo
-                </button>
-              </li>
-            </ul>
-          </nav>
-
-          <!-- Display do temporizador -->
-          <div class="container-temporizador" role="tabpanel" id="temporizador-display">
-            <!-- Indicador de progresso -->
-            <div class="indicador-progresso" aria-hidden="true">
-              <svg
-                class="circulo-progresso"
-                viewBox="0 0 160 160"
-                role="img"
-                aria-label="Progresso do temporizador"
-              >
-                <circle class="circulo-fundo" cx="80" cy="80" r="80"></circle>
-                <circle
-                  class="circulo-preenchimento"
-                  cx="80"
-                  cy="80"
-                  r="80"
-                  id="circulo-progresso"
-                ></circle>
-              </svg>
-            </div>
-
-            <!-- Tempo restante -->
-            <time
-              id="temporizador"
-              class="temporizador"
-              aria-live="polite"
-              aria-label="Tempo restante"
-            >
-              25:00
-            </time>
-          </div>
-
-          <!-- Controles de música -->
-          <div class="controles" role="group" aria-labelledby="controles-musica">
-            <span id="controles-musica" class="sr-only">Controles de música</span>
-
-            <label class="alternancia" for="alternancia-musica">
-              <input
-                type="checkbox"
-                id="alternancia-musica"
-                aria-describedby="label-musica"
-              />
-              <span class="deslizante" aria-hidden="true"></span>
-            </label>
-
-            <span id="label-musica" class="rotulo-alternancia">Música</span>
-
-            <button
-              id="botao-shuffle"
-              class="botao-shuffle"
-              type="button"
-              disabled
-              title="Música aleatória"
-              aria-label="Trocar música aleatoriamente"
-            >
-              <i class="fas fa-random" aria-hidden="true"></i>
-            </button>
-          </div>
-
-          <!-- Botões principais -->
-          <div class="botoes-controle" role="group" aria-labelledby="controles-principais">
-            <span id="controles-principais" class="sr-only">Controles do temporizador</span>
-
-            <button
-              id="iniciar-pausar"
-              class="botao-principal"
-              type="button"
-              aria-describedby="temporizador"
-            >
-              <i class="fas fa-play icone-botao" aria-hidden="true"></i> Iniciar
-            </button>
-
-            <button
-              id="reiniciar"
-              class="botao-reiniciar desabilitado"
-              type="button"
-              disabled
-              aria-describedby="temporizador"
-            >
-              <i class="fas fa-undo icone-botao" aria-hidden="true"></i> Reiniciar
-            </button>
-          </div>
+      <main>
+        <div class="modos" role="group" aria-label="Modo do temporizador">
+          <button data-modo="foco" aria-pressed="true">Foco</button>
+          <button data-modo="descanso-curto" aria-pressed="false">Descanso Curto</button>
+          <button data-modo="descanso-longo" aria-pressed="false">Descanso Longo</button>
         </div>
-      </section>
-
-      <!-- ===== RODAPÉ ===== -->
-      <footer class="rodape">
-        <p>Desenvolvido por Danilo. © <span id="ano-atual">2024</span></p>
-      </footer>
-    </div>
-
-    <!-- ===== MODAIS ===== -->
-
-    <!-- Modal de explicação do Pomodoro -->
-    <div id="modal-explicacao" class="modal" role="dialog" aria-labelledby="modal-titulo" aria-hidden="true">
-      <div class="modal-conteudo">
-        <button
-          class="fechar"
-          id="fechar-modal"
-          type="button"
-          aria-label="Fechar modal"
-          title="Fechar"
-        >
-          &times;
-        </button>
-
-        <h2 id="modal-titulo">O que é Pomodoro?</h2>
-
-        <div class="modal-corpo">
-          <p>
-            O método Pomodoro é uma técnica de gerenciamento de tempo que utiliza um temporizador para dividir o
-            trabalho em intervalos, tradicionalmente de 25 minutos, separados por breves intervalos. Cada intervalo é
-            conhecido como um pomodoro, do italiano "tomate", em homenagem ao temporizador de cozinha em forma de tomate
-            usado pelo criador da técnica.
-          </p>
-
-          <h3>Como usar o ConcentraMais</h3>
-          <ol>
-            <li>Selecione o modo de foco, descanso curto ou descanso longo.</li>
-            <li>Clique em Iniciar para começar o temporizador.</li>
-            <li>Trabalhe até que o temporizador indique o fim do período.</li>
-            <li>Faça uma pausa durante os intervalos de descanso para recarregar as energias.</li>
-          </ol>
+        <div class="relogio">
+          <svg aria-hidden="true" viewBox="0 0 240 240">
+            <circle cx="120" cy="120" r="114" />
+            <circle cx="120" cy="120" r="114" pathLength="100" id="circulo-progresso" />
+          </svg>
+          <span id="temporizador" role="timer" aria-label="Tempo restante">25:00</span>
+          <span id="estado">Pronto</span>
         </div>
-      </div>
+        <div class="botoes">
+          <button id="iniciar-pausar" class="primario">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path id="icone-iniciar" d="M6 4v16l13-8z" />
+            </svg>
+            <span>Iniciar</span>
+          </button>
+          <button id="reiniciar" disabled>
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M3 4v6h6M3 10a9 9 0 1 1 2 8" />
+            </svg>
+            Reiniciar
+          </button>
+        </div>
+        <div class="musica">
+          <label>
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M9 17V5l11-2v12" />
+              <ellipse cx="6" cy="17" rx="3" ry="2.5" />
+              <ellipse cx="17" cy="15" rx="3" ry="2.5" />
+            </svg>
+            Música
+            <input type="checkbox" id="alternancia-musica" role="switch" disabled />
+          </label>
+          <button id="botao-shuffle" disabled aria-label="Trocar música aleatoriamente" title="Trocar música">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2q2 0 4-3m6-7q1-2 4-2h2m-3-3 3 3-3 3" />
+            </svg>
+          </button>
+        </div>
+      </main>
+      <p id="aviso" role="status"></p>
+      <noscript>Ative o JavaScript para usar o temporizador.</noscript>
+      <footer>Desenvolvido por Danilo Silva · © <span id="ano-atual">2024</span></footer>
     </div>
 
-    <!-- Modal de estatísticas -->
-    <div
-      id="modal-estatisticas"
-      class="modal"
-      role="dialog"
-      aria-labelledby="estatisticas-titulo"
-      aria-hidden="true"
-    >
-      <div class="modal-conteudo modal-estatisticas">
-        <button
-          class="fechar"
-          id="fechar-modal-estatisticas"
-          type="button"
-          aria-label="Fechar estatísticas"
-          title="Fechar"
-        >
-          &times;
-        </button>
+    <dialog id="modal-explicacao" aria-labelledby="modal-titulo">
+      <button class="fechar" aria-label="Fechar ajuda" autofocus>×</button>
+      <h2 id="modal-titulo">O que é Pomodoro?</h2>
+      <p>
+        Francesco Cirillo criou a técnica Pomodoro para alternar períodos de concentração e descanso. O nome
+        vem do temporizador de cozinha em forma de tomate que ele usava.
+      </p>
+      <ol>
+        <li>
+          Escolha uma tarefa, selecione <strong>Foco</strong> e clique em <strong>Iniciar</strong> para
+          trabalhar por 25 minutos.
+        </li>
+        <li>
+          Durante a sessão, você pode ativar a música e trocar de faixa. Para zerar o relógio, clique em
+          <strong>Pausar</strong> e depois em <strong>Reiniciar</strong>.
+        </li>
+        <li>
+          Ao terminar, selecione <strong>Descanso Curto</strong> (5 minutos) ou
+          <strong>Descanso Longo</strong> (15 minutos) e inicie a pausa.
+        </li>
+      </ol>
+      <p>O gráfico registra apenas sessões de foco completas. Mantenha a aba aberta até o fim da contagem.</p>
+    </dialog>
 
-        <h2 id="estatisticas-titulo">
-          <i class="fas fa-chart-bar" aria-hidden="true"></i> Suas Estatísticas
-        </h2>
-
-        <!-- Estatísticas de hoje -->
-        <section class="secao-estatisticas" aria-labelledby="hoje-titulo">
-          <h3 id="hoje-titulo">📅 HOJE</h3>
-          <div class="cards-estatisticas" role="group">
-            <div class="card-estatistica">
-              <div class="numero-estatistica" id="sessoes-hoje" aria-label="0 sessões completas hoje">0</div>
-              <div class="label-estatistica">Sessões<br />Completas</div>
-            </div>
-            <div class="card-estatistica">
-              <div class="numero-estatistica" id="tempo-hoje" aria-label="0 minutos focados hoje">0min</div>
-              <div class="label-estatistica">Tempo<br />Focado</div>
-            </div>
-            <div class="card-estatistica">
-              <div class="numero-estatistica" id="sequencia-atual" aria-label="Sequência atual de 0">0</div>
-              <div class="label-estatistica">Sequência<br />Atual</div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Estatísticas gerais -->
-        <section class="secao-estatisticas" aria-labelledby="geral-titulo">
-          <h3 id="geral-titulo">🏆 ESTATÍSTICAS GERAIS</h3>
-          <div class="cards-estatisticas" role="group">
-            <div class="card-estatistica">
-              <div class="numero-estatistica" id="total-sessoes" aria-label="0 sessões totais">0</div>
-              <div class="label-estatistica">Total de<br />Sessões</div>
-            </div>
-            <div class="card-estatistica">
-              <div class="numero-estatistica" id="tempo-total" aria-label="0 horas totais">0h</div>
-              <div class="label-estatistica">Tempo Total<br />Focado</div>
-            </div>
-            <div class="card-estatistica">
-              <div class="numero-estatistica" id="melhor-sequencia" aria-label="Melhor sequência de 0">0</div>
-              <div class="label-estatistica">Melhor<br />Sequência</div>
-            </div>
-            <div class="card-estatistica">
-              <div class="numero-estatistica" id="dias-ativos" aria-label="0 dias ativos">0</div>
-              <div class="label-estatistica">Dias<br />Ativos</div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Gráfico da semana -->
-        <section class="secao-estatisticas" aria-labelledby="semana-titulo">
-          <h3 id="semana-titulo">📊 ÚLTIMOS 7 DIAS</h3>
-          <div
-            class="grafico-semana"
-            id="grafico-semana"
-            role="img"
-            aria-label="Gráfico de atividade dos últimos 7 dias"
-          >
-            <!-- Será preenchido dinamicamente -->
-          </div>
-        </section>
-
-        <!-- Ações -->
-        <section class="acoes-estatisticas" role="group" aria-label="Ações das estatísticas">
-          <button class="botao-acao" id="exportar-dados" type="button">
-            <i class="fas fa-download" aria-hidden="true"></i> Exportar
-          </button>
-          <button class="botao-acao botao-resetar" id="resetar-estatisticas" type="button">
-            <i class="fas fa-trash" aria-hidden="true"></i> Resetar
-          </button>
-        </section>
+    <dialog id="modal-estatisticas" aria-labelledby="estatisticas-titulo">
+      <button class="fechar" aria-label="Fechar estatísticas" autofocus>×</button>
+      <h2 id="estatisticas-titulo">Suas estatísticas</h2>
+      <p id="aviso-dados" role="status"></p>
+      <h3>Hoje</h3>
+      <dl>
+        <div>
+          <dt>Sessões</dt>
+          <dd id="sessoes-hoje"></dd>
+        </div>
+        <div>
+          <dt>Tempo focado</dt>
+          <dd id="tempo-hoje"></dd>
+        </div>
+        <div>
+          <dt>Dias seguidos</dt>
+          <dd id="sequencia-atual"></dd>
+        </div>
+      </dl>
+      <h3>Últimos 7 dias</h3>
+      <ul id="grafico-semana" aria-label="Sessões de foco por dia"></ul>
+      <h3>Histórico geral</h3>
+      <dl class="geral">
+        <div>
+          <dt>Total de sessões</dt>
+          <dd id="total-sessoes"></dd>
+        </div>
+        <div>
+          <dt>Tempo focado</dt>
+          <dd id="tempo-total"></dd>
+        </div>
+        <div>
+          <dt>Melhor sequência (dias)</dt>
+          <dd id="melhor-sequencia"></dd>
+        </div>
+        <div>
+          <dt>Dias ativos</dt>
+          <dd id="dias-ativos"></dd>
+        </div>
+      </dl>
+      <div class="botoes">
+        <button class="primario" id="exportar-dados">Exportar JSON</button>
+        <button id="resetar-estatisticas">Resetar</button>
       </div>
-    </div>
-
-    <!-- Classe para elementos apenas para leitores de tela -->
-    <style>
-      .sr-only {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        padding: 0;
-        margin: -1px;
-        overflow: hidden;
-        clip: rect(0, 0, 0, 0);
-        white-space: nowrap;
-        border: 0;
-      }
-    </style>
+    </dialog>
   </body>
 </html>

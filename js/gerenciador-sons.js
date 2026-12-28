@@ -1,35 +1,18 @@
 class GerenciadorSons {
   constructor() {
-    this.sons = {
-      iniciar: Utilitarios.criarAudio(CONFIGURACOES.caminhosSons.iniciar),
-      pausar: Utilitarios.criarAudio(CONFIGURACOES.caminhosSons.pausar),
-      termino: Utilitarios.criarAudio(CONFIGURACOES.caminhosSons.termino),
-    };
-  }
-
-  tocarSom(tipoSom) {
-    try {
-      const som = this.sons[tipoSom];
-      if (som) {
-        som.currentTime = 0;
-        som.play().catch((erro) => {
-          Utilitarios.tratarErroAudio(erro, `Erro ao tocar som ${tipoSom}`);
-        });
-      }
-    } catch (erro) {
-      Utilitarios.tratarErroAudio(erro, `Erro geral ao tocar som ${tipoSom}`);
+    this.sons = {};
+    for (const [tipo, caminho] of Object.entries(CONFIGURACOES.caminhosSons)) {
+      this.sons[tipo] = new Audio(caminho);
     }
   }
 
-  tocarSomIniciar() {
-    this.tocarSom("iniciar");
-  }
-
-  tocarSomPausar() {
-    this.tocarSom("pausar");
-  }
-
-  tocarSomTermino() {
-    this.tocarSom("termino");
+  async tocar(tipo) {
+    const som = this.sons[tipo];
+    try {
+      som.currentTime = 0;
+      await som.play();
+    } catch (erro) {
+      if (erro.name !== "AbortError") console.warn("Som indisponível", tipo);
+    }
   }
 }

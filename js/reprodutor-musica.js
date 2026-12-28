@@ -1,66 +1,44 @@
 class ReprodutorMusica {
-  constructor() {
-    this.listaMusicas = CONFIGURACOES.caminhosMusicas;
-    this.indiceMusicaAtual = 0;
-    this.musicasTocadas = [];
-    this.audio = Utilitarios.criarAudio(this.listaMusicas[this.indiceMusicaAtual]);
+  constructor(aoFalhar) {
+    this.aoFalhar = aoFalhar;
+    this.faixas = CONFIGURACOES.caminhosMusicas;
+    this.audio = new Audio();
+    this.audio.preload = "none";
     this.audio.loop = true;
-    this.estaTocando = false;
+    this.audio.volume = 0.35;
+    this.audio.src = this.faixas[0];
+    this.restantes = this.faixas.slice(1);
+    this.atual = this.faixas[0];
+    this.tentativa = 0;
   }
 
-  iniciarReproducao() {
+  async tocar() {
+    const tentativa = ++this.tentativa;
     try {
-      this.audio
-        .play()
-        .then(() => {
-          this.estaTocando = true;
-        })
-        .catch((erro) => {
-          Utilitarios.tratarErroAudio(erro, "Erro ao iniciar música");
-        });
-    } catch (erro) {
-      Utilitarios.tratarErroAudio(erro, "Erro geral ao iniciar música");
+      await this.audio.play();
+    } catch {
+      if (tentativa === this.tentativa) this.aoFalhar();
     }
   }
 
-  pausarReproducao() {
+  pausar() {
+    this.tentativa++;
     this.audio.pause();
-    this.estaTocando = false;
   }
 
-  pararReproducao() {
-    this.audio.pause();
+  parar() {
+    this.pausar();
     this.audio.currentTime = 0;
-    this.estaTocando = false;
   }
 
   trocarMusicaAleatoria() {
-    const musicasDisponiveis = this.listaMusicas.filter((_, indice) => indice !== this.indiceMusicaAtual);
-
-    // Reset da lista se todas foram tocadas
-    if (this.musicasTocadas.length === this.listaMusicas.length - 1) {
-      this.musicasTocadas = [];
+    if (this.faixas.length < 2) return;
+    if (!this.restantes.length) {
+      this.restantes = this.faixas.filter((faixa) => faixa !== this.atual);
     }
-
-    const indiceAleatorio = Math.floor(Math.random() * musicasDisponiveis.length);
-    const novaMusicaUrl = musicasDisponiveis[indiceAleatorio];
-    this.indiceMusicaAtual = this.listaMusicas.indexOf(novaMusicaUrl);
-
-    this.musicasTocadas.push(novaMusicaUrl);
-
-    const estavaTocandoAntes = this.estaTocando;
-    this.audio.src = novaMusicaUrl;
-
-    if (estavaTocandoAntes) {
-      this.iniciarReproducao();
-    }
-  }
-
-  obterEstadoReproducao() {
-    return this.estaTocando;
-  }
-
-  obterMusicaAtual() {
-    return this.listaMusicas[this.indiceMusicaAtual];
+    const indice = Math.floor(Math.random() * this.restantes.length);
+    this.atual = this.restantes.splice(indice, 1)[0];
+    this.audio.src = this.atual;
+    this.tocar();
   }
 }

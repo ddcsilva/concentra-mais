@@ -5,9 +5,9 @@ const CONFIGURACOES = {
     "descanso-longo": 15 * 60,
   },
   frases: {
-    foco: "Aprimore sua eficiência,<br> <strong>concentre-se no essencial</strong>.",
-    "descanso-curto": "Aproveite um breve descanso,<br> para <strong>recarregar suas energias</strong>.",
-    "descanso-longo": "Faça uma pausa prolongada,<br> e volte com <strong>ainda mais foco</strong>.",
+    foco: "Concentre-se no essencial.",
+    "descanso-curto": "Recarregue suas energias.",
+    "descanso-longo": "Aproveite a pausa para relaxar.",
   },
   caminhosSons: {
     iniciar: "sons/start.wav",

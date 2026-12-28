@@ -1,69 +1,52 @@
 class Temporizador {
-  constructor(aoFazerTick, aoCompletar) {
-    this.tempoRestante = 0;
-    this.idIntervalo = null;
-    this.estaRodando = false;
-    this.modoAtual = "foco";
-    this.aoFazerTick = aoFazerTick;
+  constructor(aoAtualizar, aoCompletar) {
+    this.aoAtualizar = aoAtualizar;
     this.aoCompletar = aoCompletar;
+    this.reiniciar("foco");
+  }
+
+  get rodando() {
+    return this.fim != null;
   }
 
   iniciar() {
-    if (!this.estaRodando && this.tempoRestante > 0) {
-      this.estaRodando = true;
-      this.idIntervalo = setInterval(() => {
-        this.executarTick();
-      }, 1000);
-    }
+    if (this.rodando) return;
+    if (this.restanteMs === 0) this.reiniciar();
+    this.fim = Date.now() + this.restanteMs;
+    this.atualizar();
   }
 
   pausar() {
-    if (this.estaRodando) {
-      this.estaRodando = false;
-      clearInterval(this.idIntervalo);
-      this.idIntervalo = null;
-    }
+    if (!this.rodando) return;
+    this.atualizar();
+    this.parar();
   }
 
-  reiniciar(novoModo = null) {
-    this.pausar();
-    if (novoModo) {
-      this.modoAtual = novoModo;
-    }
-    this.tempoRestante = CONFIGURACOES.tempos[this.modoAtual];
-    this.aoFazerTick(this.tempoRestante);
+  parar() {
+    clearTimeout(this.agendamento);
+    this.fim = null;
   }
 
-  executarTick() {
-    if (this.tempoRestante <= 0) {
-      this.pausar();
-      this.aoCompletar();
+  reiniciar(modo = this.modo) {
+    this.parar();
+    this.modo = modo;
+    this.duracao = CONFIGURACOES.tempos[modo];
+    this.restanteMs = this.duracao * 1000;
+    this.aoAtualizar(this.duracao, this.duracao);
+  }
+
+  atualizar() {
+    if (!this.rodando) return;
+    clearTimeout(this.agendamento);
+    // Abas em segundo plano podem atrasar ou agrupar os callbacks.
+    this.restanteMs = Math.max(0, Math.min(this.fim - Date.now(), this.restanteMs));
+    this.aoAtualizar(Math.ceil(this.restanteMs / 1000), this.duracao);
+    if (this.restanteMs === 0) {
+      const termino = new Date(this.fim);
+      this.parar();
+      this.aoCompletar(this.modo, termino);
       return;
     }
-
-    this.tempoRestante--;
-    this.aoFazerTick(this.tempoRestante);
-  }
-
-  alterarModo(novoModo) {
-    this.pausar();
-    this.modoAtual = novoModo;
-    this.reiniciar();
-  }
-
-  obterTempoRestante() {
-    return this.tempoRestante;
-  }
-
-  obterModoAtual() {
-    return this.modoAtual;
-  }
-
-  obterEstadoExecucao() {
-    return this.estaRodando;
-  }
-
-  obterTempoFormatado() {
-    return Utilitarios.formatarTempo(this.tempoRestante);
+    this.agendamento = setTimeout(() => this.atualizar(), this.restanteMs % 1000 || 1000);
   }
 }

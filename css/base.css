@@ -1,51 +1,184 @@
-/* ============================
-   ESTILOS BASE E RESET
-   ============================ */
+@font-face {
+  font-family: Montserrat;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fontes/montserrat-latin-wght-normal.woff2") format("woff2");
+}
+
+:root {
+  color-scheme: dark;
+  --fundo: #0c1124;
+  --luz: #4d3594;
+  --destaque: #c1adff;
+  --texto: #f9f9ff;
+  --suave: #c3c9e2;
+  --linha: #ffffff24;
+}
+
+:root[data-modo="descanso-curto"] {
+  --luz: #135c57;
+  --destaque: #6be6c9;
+}
+
+:root[data-modo="descanso-longo"] {
+  --luz: #204f96;
+  --destaque: #89cdff;
+}
 
 * {
   box-sizing: border-box;
   margin: 0;
-  padding: 0;
-  font-family: var(--fonte-principal);
 }
 
 body {
-  background: var(--degrade-fundo);
-  color: var(--cor-secundaria);
-  display: flex;
-  align-items: center;
-  justify-content: center;
   min-height: 100vh;
-  text-align: center;
-  padding: var(--espacamento-medio);
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 24px 14px;
+  background: radial-gradient(ellipse 85% 85% at 50% 0%, var(--luz), transparent), var(--fundo);
+  color: var(--texto);
+  font:
+    500 1rem/1.5 Montserrat,
+    sans-serif;
 }
-
-/* ============================
-   CONTAINER PRINCIPAL
-   ============================ */
 
 .aplicativo {
-  width: 100%;
-  max-width: 500px;
-  padding: var(--espacamento-pequeno);
+  width: min(100%, 514px);
+  min-width: 0;
+  text-align: center;
 }
 
-/* ============================
-   TIPOGRAFIA GLOBAL
-   ============================ */
-
-.titulo {
-  font-size: 2.8rem;
-  font-weight: 700;
-  margin-bottom: var(--espacamento-pequeno);
+header,
+h1,
+button,
+.musica,
+label,
+.botoes {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
-.frase {
-  font-size: 1.4rem;
-  font-weight: 400;
-  line-height: 1.4;
+header {
+  margin: 0 4px 22px;
 }
 
-.frase strong {
-  font-weight: 700;
+h1 {
+  margin-right: auto;
+  font-size: clamp(1rem, 5vw, 1.55rem);
+  letter-spacing: -0.045em;
+  font-weight: 750;
+}
+
+svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+h1 svg {
+  width: 1.3em;
+  height: 1.3em;
+  color: var(--destaque);
+}
+
+button,
+input {
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  justify-content: center;
+  border: 1px solid var(--linha);
+  background: #ffffff0c;
+  border-radius: 12px;
+  min-width: 40px;
+  min-height: 40px;
+  font-weight: 650;
+  transition:
+    background 160ms,
+    color 160ms;
+}
+
+button[hidden] {
+  display: none;
+}
+button:enabled:hover {
+  background-color: #ffffff24;
+}
+:focus-visible {
+  outline: 3px solid #ffe990;
+  outline-offset: 3px;
+}
+:disabled {
+  cursor: not-allowed;
+}
+button:disabled:not([data-modo]) {
+  color: #9097b5;
+}
+
+.primario,
+button[aria-pressed="true"] {
+  background: var(--destaque);
+  border-color: transparent;
+  color: #11142a;
+}
+
+.primario:enabled:hover,
+button[aria-pressed="true"]:enabled:hover {
+  background: #eeeaff;
+}
+
+main,
+dialog {
+  border: 1px solid #ffffff30;
+  border-radius: 26px;
+  box-shadow: 0 22px 58px #04071752;
+  background: #161c36;
+  padding: clamp(14px, 4vw, 28px);
+}
+
+#aviso {
+  min-height: 1.5em;
+  margin-top: 22px;
+  color: var(--suave);
+  font-size: 0.94rem;
+}
+
+footer {
+  margin-top: 16px;
+  font-size: 0.76rem;
+  color: #a3aac9;
+}
+
+@media (max-width: 430px) {
+  header,
+  h1 {
+    gap: 5px;
+  }
+  header {
+    margin-inline: 0;
+  }
+  header button {
+    min-width: 36px;
+  }
+}
+
+@media (max-width: 350px) {
+  h1 svg {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
 }

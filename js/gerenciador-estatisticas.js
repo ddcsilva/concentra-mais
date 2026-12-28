@@ -1,173 +1,126 @@
 class GerenciadorEstatisticas {
+  static chave = "concentraMais_estatisticas";
+
   constructor() {
-    this.estatisticas = this.carregarEstatisticas();
-    this.inicializarEstatisticasSeNecessario();
+    this.historico = {};
+    this.temporario = false;
+    this.carregar();
   }
 
-  // === CARREGAMENTO E SALVAMENTO ===
-  carregarEstatisticas() {
-    const dadosSalvos = localStorage.getItem("concentraMais_estatisticas");
-    if (dadosSalvos) {
-      try {
-        return JSON.parse(dadosSalvos);
-      } catch (error) {
-        console.warn("Erro ao carregar estatísticas:", error);
-        return this.criarEstatisticasVazias();
-      }
-    }
-    return this.criarEstatisticasVazias();
+  // As chaves representam dias no calendário local, inclusive nas mudanças de fuso.
+  chaveData(data) {
+    const mes = String(data.getMonth() + 1).padStart(2, "0");
+    const dia = String(data.getDate()).padStart(2, "0");
+    return `${data.getFullYear()}-${mes}-${dia}`;
   }
 
-  salvarEstatisticas() {
+  carregar() {
+    if (this.temporario) return;
     try {
-      localStorage.setItem("concentraMais_estatisticas", JSON.stringify(this.estatisticas));
-    } catch (error) {
-      console.error("Erro ao salvar estatísticas:", error);
-    }
-  }
-
-  criarEstatisticasVazias() {
-    return {
-      sessoesHoje: 0,
-      tempoTotalHoje: 0, // em minutos
-      sequenciaAtual: 0,
-      melhorSequencia: 0,
-      totalSessoes: 0,
-      tempoTotalGeral: 0, // em minutos
-      ultimaData: new Date().toDateString(),
-      historicoSemanal: {}, // { 'YYYY-MM-DD': { sessoes: 0, tempo: 0 } }
-      datasCompletas: [], // array de datas em que houve atividade
-    };
-  }
-
-  inicializarEstatisticasSeNecessario() {
-    const hoje = new Date().toDateString();
-
-    // Resetar estatísticas diárias se mudou o dia
-    if (this.estatisticas.ultimaData !== hoje) {
-      this.estatisticas.sessoesHoje = 0;
-      this.estatisticas.tempoTotalHoje = 0;
-      this.estatisticas.ultimaData = hoje;
-
-      // Se passou mais de um dia, resetar sequência
-      const ultimaData = new Date(this.estatisticas.ultimaData);
-      const dataAtual = new Date(hoje);
-      const diferencaDias = Math.floor((dataAtual - ultimaData) / (1000 * 60 * 60 * 24));
-
-      if (diferencaDias > 1) {
-        this.estatisticas.sequenciaAtual = 0;
+      const salvo = localStorage.getItem(GerenciadorEstatisticas.chave);
+      const historico = salvo === null ? {} : JSON.parse(salvo).historicoSemanal;
+      if (!historico || typeof historico !== "object" || Array.isArray(historico)) {
+        throw new Error("Histórico inválido");
       }
-
-      this.salvarEstatisticas();
+      for (const [data, dia] of Object.entries(historico)) {
+        if (
+          !/^\d{4}-\d{2}-\d{2}$/.test(data) ||
+          this.chaveData(new Date(data + "T12:00:00")) !== data ||
+          !Number.isSafeInteger(dia?.sessoes) ||
+          dia.sessoes < 1 ||
+          !Number.isFinite(dia.tempo) ||
+          dia.tempo < 0
+        ) {
+          throw new Error("Registro diário inválido");
+        }
+      }
+      this.historico = historico;
+    } catch {
+      // Não sobrescrever dados ilegíveis. O usuário ainda pode exportar ou resetar.
+      this.temporario = true;
     }
   }
 
-  // === REGISTRO DE ATIVIDADES ===
-  registrarSessaoCompleta(modo, tempoEmMinutos) {
-    if (modo !== "foco") return; // Só conta sessões de foco
-
-    const hoje = new Date().toDateString();
-    const chaveData = this.obterChaveData(new Date());
-
-    // Atualizar estatísticas diárias
-    this.estatisticas.sessoesHoje++;
-    this.estatisticas.tempoTotalHoje += tempoEmMinutos;
-
-    // Atualizar estatísticas gerais
-    this.estatisticas.totalSessoes++;
-    this.estatisticas.tempoTotalGeral += tempoEmMinutos;
-
-    // Atualizar sequência
-    this.estatisticas.sequenciaAtual++;
-    if (this.estatisticas.sequenciaAtual > this.estatisticas.melhorSequencia) {
-      this.estatisticas.melhorSequencia = this.estatisticas.sequenciaAtual;
+  salvar() {
+    if (this.temporario) return;
+    try {
+      localStorage.setItem(GerenciadorEstatisticas.chave, JSON.stringify(this.resumo()));
+    } catch {
+      this.temporario = true;
     }
-
-    // Atualizar histórico semanal
-    if (!this.estatisticas.historicoSemanal[chaveData]) {
-      this.estatisticas.historicoSemanal[chaveData] = { sessoes: 0, tempo: 0 };
-    }
-    this.estatisticas.historicoSemanal[chaveData].sessoes++;
-    this.estatisticas.historicoSemanal[chaveData].tempo += tempoEmMinutos;
-
-    // Adicionar data às datas completas se não existir
-    if (!this.estatisticas.datasCompletas.includes(chaveData)) {
-      this.estatisticas.datasCompletas.push(chaveData);
-    }
-
-    this.salvarEstatisticas();
   }
 
-  // === GETTERS PARA ESTATÍSTICAS ===
-  obterEstatisticasHoje() {
+  registrarSessaoCompleta(minutos, termino) {
+    this.carregar();
+    const chave = this.chaveData(termino);
+    const dia = (this.historico[chave] ??= { sessoes: 0, tempo: 0 });
+    dia.sessoes++;
+    dia.tempo += minutos;
+    this.salvar();
+  }
+
+  resumo(agora = new Date()) {
+    // A versão original já guardava todos os dias em historicoSemanal.
+    // Recalcular pelos dias ativos também corrige as sequências antigas.
+    const datas = Object.keys(this.historico).sort();
+    let totalSessoes = 0;
+    let tempoTotalGeral = 0;
+    let sequencia = 0;
+    let melhorSequencia = 0;
+    let anterior;
+    for (const data of datas) {
+      const dia = this.historico[data];
+      totalSessoes += dia.sessoes;
+      tempoTotalGeral += dia.tempo;
+      // Comparar datas civis sem depender da duração do dia no horário de verão.
+      const numeroDia = Date.parse(data) / 86400000;
+      sequencia = numeroDia === anterior + 1 ? sequencia + 1 : 1;
+      melhorSequencia = Math.max(melhorSequencia, sequencia);
+      anterior = numeroDia;
+    }
+
+    const hoje = this.chaveData(agora);
+    const diferenca = Date.parse(hoje) / 86400000 - anterior;
     return {
-      sessoes: this.estatisticas.sessoesHoje,
-      tempo: this.estatisticas.tempoTotalHoje,
-      sequencia: this.estatisticas.sequenciaAtual,
+      sessoesHoje: this.historico[hoje]?.sessoes ?? 0,
+      tempoTotalHoje: this.historico[hoje]?.tempo ?? 0,
+      sequenciaAtual: diferenca === 0 || diferenca === 1 ? sequencia : 0,
+      melhorSequencia,
+      totalSessoes,
+      tempoTotalGeral,
+      ultimaData: agora.toDateString(),
+      historicoSemanal: this.historico,
+      datasCompletas: datas,
     };
   }
 
-  obterEstatisticasGerais() {
-    return {
-      totalSessoes: this.estatisticas.totalSessoes,
-      tempoTotal: this.estatisticas.tempoTotalGeral,
-      melhorSequencia: this.estatisticas.melhorSequencia,
-      diasAtivos: this.estatisticas.datasCompletas.length,
-    };
-  }
-
-  obterEstatisticasSemana() {
-    const hoje = new Date();
-    const ultimosSeteDias = [];
-
-    for (let i = 6; i >= 0; i--) {
-      const data = new Date(hoje);
-      data.setDate(data.getDate() - i);
-      const chave = this.obterChaveData(data);
-
-      const dadosDia = this.estatisticas.historicoSemanal[chave] || { sessoes: 0, tempo: 0 };
-      ultimosSeteDias.push({
-        data: chave,
-        diaSemana: this.obterDiaSemanaAbreviado(data),
-        sessoes: dadosDia.sessoes,
-        tempo: dadosDia.tempo,
-      });
-    }
-
-    return ultimosSeteDias;
-  }
-
-  // === MÉTODOS AUXILIARES ===
-  obterChaveData(data) {
-    return data.toISOString().split("T")[0]; // YYYY-MM-DD
-  }
-
-  obterDiaSemanaAbreviado(data) {
+  obterEstatisticasSemana(hoje = new Date()) {
     const dias = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
-    return dias[data.getDay()];
+    return Array.from({ length: 7 }, (_, indice) => {
+      const data = new Date(hoje);
+      data.setDate(data.getDate() - 6 + indice);
+      const chave = this.chaveData(data);
+      return {
+        data: chave,
+        diaSemana: dias[data.getDay()],
+        sessoes: this.historico[chave]?.sessoes ?? 0,
+        tempo: this.historico[chave]?.tempo ?? 0,
+      };
+    });
   }
 
-  formatarTempo(minutos) {
-    const horas = Math.floor(minutos / 60);
-    const minutosRestantes = minutos % 60;
-
-    if (horas > 0) {
-      return `${horas}h ${minutosRestantes}min`;
-    }
-    return `${minutosRestantes}min`;
-  }
-
-  // === MÉTODOS DE RESET (para desenvolvimento/testes) ===
   resetarEstatisticas() {
-    this.estatisticas = this.criarEstatisticasVazias();
-    this.salvarEstatisticas();
+    this.historico = {};
+    this.temporario = false;
+    try {
+      localStorage.removeItem(GerenciadorEstatisticas.chave);
+    } catch {
+      this.temporario = true;
+    }
   }
 
-  // === MÉTODO PARA EXPORTAR DADOS ===
   exportarDados() {
-    return {
-      ...this.estatisticas,
-      dataExportacao: new Date().toISOString(),
-    };
+    this.carregar();
+    return { ...this.resumo(), dataExportacao: new Date().toISOString() };
   }
 }

@@ -1,204 +1,138 @@
 class ConcentraMais {
   constructor() {
-    this.interface = new ControladorInterface();
-    this.gerenciadorSons = new GerenciadorSons();
-    this.gerenciadorNotificacoes = new GerenciadorNotificacoes();
-    this.gerenciadorEstatisticas = new GerenciadorEstatisticas();
-    this.reprodutorMusica = new ReprodutorMusica();
-
-    this.temporizador = new Temporizador(
-      (tempo) => this.aoAtualizarTempo(tempo),
-      () => this.aoCompletarTempo()
+    this.tela = new ControladorInterface();
+    this.musicaAtiva = false;
+    this.sons = new GerenciadorSons();
+    this.dados = new GerenciadorEstatisticas();
+    this.notificacoes = new GerenciadorNotificacoes(document.querySelector("#notificacoes"), (mensagem) =>
+      this.tela.avisar(mensagem),
     );
-
-    this.inicializarAplicacao();
-  }
-
-  inicializarAplicacao() {
-    // Configurar estado inicial
-    this.temporizador.reiniciar("foco");
-    this.interface.atualizarModoVisual("foco");
-    this.interface.atualizarSelecaoBotaoModo("foco");
-    this.interface.habilitarControlesMusica(false);
-    this.interface.habilitarBotaoReiniciar(false);
-    this.interface.reiniciarProgresso();
-
-    // Registrar todos os eventos
+    this.musica = new ReprodutorMusica(() => {
+      this.tela.musica.checked = false;
+      this.tela.shuffle.disabled = true;
+      this.tela.avisar("Não foi possível tocar a música. Tente novamente.");
+    });
+    this.timer = new Temporizador(
+      (segundos, total) => this.tela.atualizarTempo(segundos, total),
+      (modo, termino) => this.concluir(modo, termino),
+    );
     this.registrarEventos();
+    this.mostrarModo();
+    this.atualizarData();
   }
 
   registrarEventos() {
-    this.interface.adicionarListenerBotoesModos((modo) => this.aoAlterarModo(modo));
-    this.interface.adicionarListenerBotaoIniciarPausar(() => this.aoClicarIniciarPausar());
-    this.interface.adicionarListenerBotaoReiniciar(() => this.aoClicarReiniciar());
-    this.interface.adicionarListenerCheckboxMusica(() => this.aoAlternarMusica());
-    this.interface.adicionarListenerBotaoShuffle(() => this.aoClicarShuffle());
-
-    // Eventos de estatísticas
-    this.interface.adicionarListenerExportarDados(() => this.aoExportarDados());
-    this.interface.adicionarListenerResetarEstatisticas(() => this.aoResetarEstatisticas());
+    for (const botao of this.tela.modos) {
+      botao.addEventListener("click", () => {
+        if (botao.dataset.modo !== this.timer.modo) this.reiniciar(botao.dataset.modo);
+      });
+    }
+    this.tela.iniciar.addEventListener("click", () => this.alternarTimer());
+    this.tela.reiniciar.addEventListener("click", () => this.reiniciar());
+    this.tela.musica.addEventListener("change", () => {
+      this.tela.shuffle.disabled = !this.tela.musica.checked;
+      if (this.tela.musica.checked) this.musica.tocar();
+      else this.musica.pausar();
+    });
+    this.tela.shuffle.addEventListener("click", () => this.musica.trocarMusicaAleatoria());
+    document.querySelector("#botao-estatisticas").addEventListener("click", () => {
+      this.atualizarEstatisticas();
+      this.tela.estatisticas.showModal();
+    });
+    document.querySelector("#exportar-dados").addEventListener("click", () => this.exportar());
+    document.querySelector("#resetar-estatisticas").addEventListener("click", () => {
+      if (confirm("Apagar todas as estatísticas de foco deste navegador? Esta ação não pode ser desfeita.")) {
+        this.dados.resetarEstatisticas();
+        this.atualizarEstatisticas();
+      }
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) {
+        this.timer.atualizar();
+        this.atualizarData();
+      }
+    });
+    window.addEventListener("storage", () => {
+      if (this.tela.estatisticas.open) this.atualizarEstatisticas();
+    });
   }
 
-  aoAlterarModo(modo) {
-    this.temporizador.alterarModo(modo);
-    this.interface.atualizarModoVisual(modo);
-    this.interface.atualizarSelecaoBotaoModo(modo);
-    this.interface.atualizarBotaoIniciarPausar(false);
-    this.interface.habilitarBotoesModos(true);
-    this.interface.habilitarControlesMusica(false);
-    this.interface.habilitarBotaoReiniciar(false);
-    this.interface.reiniciarProgresso();
-    this.pararTodaMusica();
+  atualizarData() {
+    const agora = new Date();
+    document.querySelector("#ano-atual").textContent = agora.getFullYear();
+    if (this.tela.estatisticas.open) this.atualizarEstatisticas();
+    const amanha = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate() + 1);
+    clearTimeout(this.virada);
+    this.virada = setTimeout(() => this.atualizarData(), amanha - agora);
   }
 
-  aoClicarIniciarPausar() {
-    if (this.temporizador.obterEstadoExecucao()) {
-      this.pausarTemporizador();
+  mostrarModo() {
+    this.tela.atualizarControles(this.timer);
+    this.tela.avisar(CONFIGURACOES.frases[this.timer.modo]);
+  }
+
+  reiniciar(modo) {
+    this.timer.reiniciar(modo);
+    this.musica.parar();
+    this.musicaAtiva = false;
+    this.mostrarModo();
+  }
+
+  alternarTimer() {
+    if (this.timer.rodando) {
+      this.timer.pausar();
+      if (!this.timer.restanteMs) return; // O prazo venceu durante o clique.
+      this.musicaAtiva = this.tela.musica.checked;
+      this.musica.pausar();
+      this.sons.tocar("pausar");
+      this.tela.atualizarControles(this.timer);
+      this.tela.avisar("Contagem pausada.");
     } else {
-      this.iniciarTemporizador();
+      this.timer.iniciar();
+      this.sons.tocar("iniciar");
+      if (this.musicaAtiva) {
+        this.tela.musica.checked = true;
+        this.musica.tocar();
+      }
+      this.tela.atualizarControles(this.timer);
+      this.tela.avisar(CONFIGURACOES.frases[this.timer.modo]);
     }
   }
 
-  iniciarTemporizador() {
-    this.temporizador.iniciar();
-    this.gerenciadorSons.tocarSomIniciar();
-    this.interface.atualizarBotaoIniciarPausar(true);
-    this.interface.habilitarBotoesModos(false);
-    this.interface.habilitarControlesMusica(true);
-    this.interface.habilitarBotaoReiniciar(false);
-  }
-
-  pausarTemporizador() {
-    this.temporizador.pausar();
-    this.gerenciadorSons.tocarSomPausar();
-    this.interface.atualizarBotaoIniciarPausar(false);
-    this.interface.habilitarBotoesModos(true);
-    this.interface.habilitarControlesMusica(false);
-    this.interface.habilitarBotaoReiniciar(true);
-    this.pararTodaMusica();
-  }
-
-  aoClicarReiniciar() {
-    this.temporizador.reiniciar();
-    this.interface.atualizarBotaoIniciarPausar(false);
-    this.interface.habilitarBotoesModos(true);
-    this.interface.habilitarControlesMusica(false);
-    this.interface.habilitarBotaoReiniciar(false);
-    this.interface.reiniciarProgresso();
-    this.pararTodaMusica();
-  }
-
-  aoAlternarMusica() {
-    if (this.interface.verificarMusicaHabilitada()) {
-      this.reprodutorMusica.iniciarReproducao();
-    } else {
-      this.reprodutorMusica.pausarReproducao();
+  concluir(modo, termino) {
+    this.musica.parar();
+    this.musicaAtiva = false;
+    this.tela.atualizarControles(this.timer);
+    this.sons.tocar("termino");
+    let mensagem = "Descanso concluído. Hora de voltar ao foco!";
+    if (modo === "foco") {
+      this.dados.registrarSessaoCompleta(this.timer.duracao / 60, termino);
+      if (this.tela.estatisticas.open) this.atualizarEstatisticas();
+      mensagem = "Sessão de foco concluída. Hora de descansar!";
+      if (this.dados.temporario) mensagem += " Dados salvos apenas nesta aba.";
     }
+    this.tela.avisar(mensagem);
+    this.notificacoes.notificar(mensagem);
   }
 
-  aoClicarShuffle() {
-    this.reprodutorMusica.trocarMusicaAleatoria();
-  }
-
-  pararTodaMusica() {
-    this.reprodutorMusica.pararReproducao();
-    this.interface.desmarcarCheckboxMusica();
-  }
-
-  aoAtualizarTempo(tempoEmSegundos) {
-    const modoAtual = this.temporizador.obterModoAtual();
-    const tempoTotal = CONFIGURACOES.tempos[modoAtual];
-
-    // Atualizar display do tempo
-    this.interface.atualizarDisplayTempo(tempoEmSegundos);
-
-    // Atualizar indicador de progresso
-    this.interface.atualizarProgresso(tempoEmSegundos, tempoTotal);
-  }
-
-  aoCompletarTempo() {
-    const modoAtual = this.temporizador.obterModoAtual();
-
-    // Registrar sessão nas estatísticas (só para modo foco)
-    if (modoAtual === "foco") {
-      const tempoEmMinutos = CONFIGURACOES.tempos[modoAtual] / 60;
-      this.gerenciadorEstatisticas.registrarSessaoCompleta(modoAtual, tempoEmMinutos);
-    }
-
-    // Animar conclusão do progresso
-    this.interface.animarProgressoCompleto();
-
-    // Tocar som de término
-    this.gerenciadorSons.tocarSomTermino();
-
-    // Mostrar notificação baseada no modo
-    if (modoAtual === "foco") {
-      this.gerenciadorNotificacoes.notificarFimSessaoFoco();
-    } else {
-      this.gerenciadorNotificacoes.notificarFimDescanso(modoAtual);
-    }
-
-    // Atualizar interface
-    this.interface.atualizarBotaoIniciarPausar(false);
-    this.interface.habilitarBotoesModos(true);
-    this.interface.habilitarControlesMusica(false);
-    this.interface.habilitarBotaoReiniciar(false);
-    this.pararTodaMusica();
-  }
-
-  // === MÉTODOS DE ESTATÍSTICAS ===
-  aoExportarDados() {
-    const dados = this.gerenciadorEstatisticas.exportarDados();
-    const dataFormatada = new Date().toLocaleDateString("pt-BR");
-    const nomeArquivo = `concentraMais_estatisticas_${dataFormatada.replace(/\//g, "-")}.json`;
-
-    const blob = new Blob([JSON.stringify(dados, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = nomeArquivo;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
-  }
-
-  aoResetarEstatisticas() {
-    if (confirm("Tem certeza que deseja resetar todas as estatísticas? Esta ação não pode ser desfeita.")) {
-      this.gerenciadorEstatisticas.resetarEstatisticas();
-      this.atualizarEstatisticasInterface();
-      alert("Estatísticas resetadas com sucesso!");
-    }
-  }
-
-  atualizarEstatisticasInterface() {
-    const estatisticasHoje = this.gerenciadorEstatisticas.obterEstatisticasHoje();
-    const estatisticasGerais = this.gerenciadorEstatisticas.obterEstatisticasGerais();
-    const dadosSemana = this.gerenciadorEstatisticas.obterEstatisticasSemana();
-
-    this.interface.atualizarEstatisticasInterface(
-      estatisticasHoje,
-      estatisticasGerais,
-      dadosSemana,
-      this.gerenciadorEstatisticas
+  atualizarEstatisticas() {
+    this.dados.carregar();
+    this.tela.mostrarEstatisticas(
+      this.dados.resumo(),
+      this.dados.obterEstatisticasSemana(),
+      this.dados.temporario,
     );
+  }
+
+  exportar() {
+    const dados = this.dados.exportarDados();
+    const blob = new Blob([JSON.stringify(dados, null, 2)], { type: "application/json" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = `concentraMais_estatisticas_${this.dados.chaveData(new Date())}.json`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
   }
 }
 
-// Interceptar evento de abertura do modal de estatísticas para atualizar dados
-document.addEventListener("DOMContentLoaded", () => {
-  // Inicializar utilidades gerais (ano dinâmico, etc.)
-  Utilitarios.inicializar();
-
-  // Inicializar aplicação principal
-  const app = new ConcentraMais();
-
-  // Adicionar listener para atualizar estatísticas ao abrir o modal
-  const botaoEstatisticas = document.querySelector("#botao-estatisticas");
-  if (botaoEstatisticas) {
-    botaoEstatisticas.addEventListener("click", () => {
-      setTimeout(() => app.atualizarEstatisticasInterface(), 100);
-    });
-  }
-});
+new ConcentraMais();
