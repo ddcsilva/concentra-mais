@@ -1,298 +1,77 @@
-# 🍅 ConcentraMais
+# ConcentraMais
 
-<div align="center">
+[![Browser tests](https://github.com/ddcsilva/ConcentraMais/actions/workflows/tests.yml/badge.svg)](https://github.com/ddcsilva/ConcentraMais/actions/workflows/tests.yml)
+![JavaScript](https://img.shields.io/badge/JavaScript-57606A?style=flat)
+![HTML](https://img.shields.io/badge/HTML-57606A?style=flat)
+![CSS](https://img.shields.io/badge/CSS-57606A?style=flat)
 
-![ConcentraMais Logo](https://img.shields.io/badge/ConcentraMais-Pomodoro%20Timer-6f42c1?style=for-the-badge&logo=clockify&logoColor=white)
+ConcentraMais is a Pomodoro timer with a Brazilian Portuguese interface. Work in 25-minute sessions, take a short or long break, and see how many days in a row you have focused. Your history stays in your browser.
 
-**Um aplicativo Pomodoro moderno e completo para maximizar sua produtividade**
+[Try the timer](https://ddcsilva.github.io/ConcentraMais/) · [Run locally](#getting-started) · [Report an issue](https://github.com/ddcsilva/ConcentraMais/issues)
 
-[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)](https://developer.mozilla.org/pt-BR/docs/Web/HTML)
-[![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)](https://developer.mozilla.org/pt-BR/docs/Web/CSS)
-[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript)
-[![Responsive](https://img.shields.io/badge/Responsive-4CAF50?style=flat-square&logo=responsive&logoColor=white)](https://web.dev/responsive-web-design-basics/)
-[![PWA Ready](https://img.shields.io/badge/PWA%20Ready-5A0FC8?style=flat-square&logo=pwa&logoColor=white)](https://web.dev/progressive-web-apps/)
+<p>
+  <img src="docs/foco.png" width="60%" alt="Focus session with 15 minutes and 17 seconds left, a progress ring and music controls" />
+  <img src="docs/estatisticas.png" width="37.5%" alt="Mobile statistics with sample data showing three sessions today, a four-day streak and a seven-day chart" />
+</p>
 
-[🚀 Demo Ao Vivo](https://ddcsilva.github.io/concentramais) | [📖 Documentação](#como-usar) | [🐛 Report Bug](https://github.com/ddcsilva/concentramais/issues)
+## Using the timer
 
-</div>
+| Mode | Duration | Counts towards your history |
+| --- | ---: | --- |
+| Foco | 25 min | Yes, on completion |
+| Descanso Curto | 5 min | No |
+| Descanso Longo | 15 min | No |
 
----
+1. Choose **Foco** and press **Iniciar**. The ring fills as time passes. The browser tab shows the remaining time.
+2. Turn on **Música** to play a looping track. The shuffle button switches between six tracks. **Pausar** pauses both music and timer. Choose **Retomar** to continue or **Reiniciar** to start over.
+3. At `00:00`, choose a break and press **Iniciar**. The next session starts only when you choose it.
+4. Open the chart to see today's focus time, the last seven days, streaks and lifetime totals. **Exportar JSON** downloads your records. **Resetar** asks for confirmation before clearing them.
 
-## 📋 Sobre o Projeto
+The bell enables completion alerts for the current tab on supported browsers. Keep the page open. Closing or refreshing it ends the active countdown. A suspended browser may delay sounds and notifications.
 
-O **ConcentraMais** é um aplicativo web moderno baseado na técnica Pomodoro que ajuda você a manter o foco e aumentar sua produtividade. Desenvolvido com arquitetura modular em JavaScript vanilla, oferece uma experiência completa de gerenciamento de tempo com estatísticas detalhadas e interface responsiva.
+<a id="como-usar"></a>
 
-### ✨ Por que usar o ConcentraMais?
+## Getting started
 
-- 🎯 **Foco Aprimorado**: Técnica Pomodoro comprovada para melhorar concentração
-- 📊 **Estatísticas Completas**: Acompanhe seu progresso e mantenha a motivação
-- 🎵 **Música Ambiente**: Sons relaxantes para manter você na zona de produtividade
-- 📱 **Totalmente Responsivo**: Funciona perfeitamente em qualquer dispositivo
-- ♿ **Acessível**: Interface otimizada para leitores de tela e navegação por teclado
-- 🌟 **Design Moderno**: Interface elegante com animações suaves
+Use a modern browser with JavaScript enabled. Open [index.html](index.html) directly or serve the repository with Python 3 for a consistent storage origin and access to browser permissions.
 
-## 🚀 Funcionalidades
-
-### ⏰ **Sistema de Temporizador**
-- **Modo Foco**: 25 minutos de concentração intensa
-- **Descanso Curto**: 5 minutos para uma pausa rápida
-- **Descanso Longo**: 15 minutos para relaxamento completo
-- **Indicador Visual**: Anel de progresso em tempo real
-- **Controles Intuitivos**: Iniciar, pausar e reiniciar facilmente
-
-### 📊 **Sistema de Estatísticas Avançado**
-- **Métricas Diárias**: Sessões completadas e tempo focado hoje
-- **Histórico Semanal**: Gráfico interativo dos últimos 7 dias
-- **Sequências (Streaks)**: Acompanhe sua consistência
-- **Estatísticas Gerais**: Total de sessões, melhor sequência e dias ativos
-- **Exportação de Dados**: Baixe suas estatísticas em JSON
-- **Reset Seguro**: Opção para recomeçar com confirmação
-
-### 🎵 **Sistema de Áudio**
-- **Música de Fundo**: Coleção de músicas relaxantes
-- **Modo Shuffle**: Troca automática entre diferentes faixas
-- **Sons de Notificação**: Feedback sonoro para início, pausa e conclusão
-- **Controle de Volume**: Ajuste automático para não interferir no foco
-
-### 🔔 **Notificações Inteligentes**
-- **Notificações do Browser**: Alertas mesmo com a aba em segundo plano
-- **Mensagens Contextuais**: Diferentes mensagens para foco e descanso
-- **Solicitação de Permissão**: Interface amigável para ativar notificações
-
-### ♿ **Acessibilidade e UX**
-- **ARIA Labels**: Compatibilidade total com leitores de tela
-- **Navegação por Teclado**: Controle completo sem mouse
-- **Alto Contraste**: Cores otimizadas para diferentes necessidades visuais
-- **Textos Descritivos**: Instruções claras em todas as funcionalidades
-
-## 🏗️ Arquitetura do Projeto
-
-### 📁 **Estrutura de Arquivos**
-```
-ConcentraMais/
-├── 📄 index.html              # Estrutura HTML semântica
-├── 📁 css/                    # Estilos modulares
-│   ├── variaveis.css          # Variáveis CSS e temas
-│   ├── base.css               # Reset e estilos base
-│   ├── layout.css             # Layout e estrutura
-│   ├── componentes.css        # Componentes reutilizáveis
-│   ├── modal.css              # Estilos dos modais
-│   ├── estatisticas.css       # Interface de estatísticas
-│   └── responsivo.css         # Media queries
-├── 📁 js/                     # JavaScript modular
-│   ├── configuracoes.js       # Configurações globais
-│   ├── utilitarios.js         # Funções utilitárias
-│   ├── gerenciador-sons.js    # Sistema de áudio
-│   ├── gerenciador-notificacoes.js  # Sistema de notificações
-│   ├── gerenciador-estatisticas.js  # Sistema de estatísticas
-│   ├── reprodutor-musica.js   # Player de música
-│   ├── temporizador.js        # Lógica do timer
-│   ├── controlador-interface.js     # Manipulação do DOM
-│   └── aplicacao-principal.js       # Orquestrador principal
-├── 📁 sons/                   # Arquivos de áudio
-├── 📁 imagens/                # Recursos visuais
-├── 📄 README.md               # Documentação
-└── 📄 LICENSE                 # Licença MIT
+```sh
+git clone https://github.com/ddcsilva/ConcentraMais.git
+cd ConcentraMais
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-### 🧩 **Arquitetura Modular**
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000). Select **Descanso Curto** and check that the display changes to `05:00`. Start, pause and reset it. The focus total should stay unchanged.
 
-O projeto segue uma arquitetura modular bem definida:
+## How it works
 
-- **Separação de Responsabilidades**: Cada módulo JavaScript tem uma função específica
-- **Baixo Acoplamento**: Módulos independentes que se comunicam através de interfaces claras
-- **Alta Coesão**: Funcionalidades relacionadas agrupadas logicamente
-- **Facilidade de Manutenção**: Código organizado e bem documentado
+- **Timing.** [Temporizador](js/temporizador.js) calculates time left from a deadline. If a background tab misses several ticks, the next update catches up. Pausing preserves the remaining milliseconds.
+- **History.** [GerenciadorEstatisticas](js/gerenciador-estatisticas.js) records completed sessions by local calendar date in `localStorage`. Finishing three sessions on Monday adds one day to a streak. Missing all of Tuesday resets that streak on Wednesday. Older records keep their original date keys because they contain no individual timestamps.
+- **Storage limits.** History belongs to the current browser profile and site origin. If the browser blocks storage or existing records cannot be read, a warning appears and new results stay in memory. Export them before leaving the tab.
+- **Interface.** HTML dialogs handle keyboard focus and Escape. CSS adapts the layout and colors to the screen and selected mode. The page loads its scripts, icons, font and audio locally, with no build step or backend.
 
-## 🛠️ Tecnologias Utilizadas
+To customize durations in seconds, messages or audio paths, edit [js/configuracoes.js](js/configuracoes.js). Keep the duration labels in the help dialog and the tests in sync. Place any additional licensed tracks in [sons](sons/) and add their paths to `caminhosMusicas`.
 
-### **Frontend**
-- **HTML5**: Estrutura semântica com elementos ARIA
-- **CSS3**: Flexbox, Grid, Custom Properties, Animações
-- **JavaScript ES6+**: Classes, Modules, Arrow Functions, Async/Await
+## Tests
 
-### **Recursos Avançados**
-- **LocalStorage**: Persistência de dados do usuário
-- **Web Audio API**: Reprodução de sons e músicas
-- **Notifications API**: Notificações do browser
-- **Service Worker Ready**: Preparado para PWA
+The [Playwright suite](tests/concentra-mais.spec.js) uses Chromium and a controlled clock to test full sessions, missed ticks, midnight rollover, storage failures, JSON export, keyboard navigation, audio and notification permissions. The permission test simulates the browser notification API.
 
-### **Ferramentas de Desenvolvimento**
-- **Responsive Design**: Mobile-first approach
-- **Semantic HTML**: Estrutura acessível e SEO-friendly
-- **CSS Architecture**: Metodologia modular e escalável
-- **Progressive Enhancement**: Funciona mesmo sem JavaScript
+Use Node.js 24, npm and Python 3 from the repository root. The test runner starts its own server on port 8185.
 
-## 📱 Compatibilidade
-
-### **Navegadores Suportados**
-- ✅ Chrome 90+
-- ✅ Firefox 88+
-- ✅ Safari 14+
-- ✅ Edge 90+
-- ✅ Opera 76+
-
-### **Dispositivos**
-- 📱 **Mobile**: iOS 14+, Android 10+
-- 💻 **Desktop**: Windows, macOS, Linux
-- 📱 **Tablet**: iPad, Android tablets
-
-## 🚀 Como Usar
-
-### **Instalação Local**
-
-1. **Clone o repositório**
-   ```bash
-   git clone https://github.com/ddcsilva/concentramais.git
-   cd concentramais
-   ```
-
-2. **Abra no navegador**
-   ```bash
-   # Opção 1: Abrir diretamente
-   open index.html
-
-   # Opção 2: Servidor local (recomendado)
-   python -m http.server 8000
-   # Acesse: http://localhost:8000
-   ```
-
-### **Uso do Aplicativo**
-
-1. **🎯 Escolha o Modo**
-   - Clique em "Foco" para sessão de trabalho (25 min)
-   - "Descanso Curto" para pausa rápida (5 min)
-   - "Descanso Longo" para descanso prolongado (15 min)
-
-2. **▶️ Controle o Timer**
-   - Clique "Iniciar" para começar
-   - "Pausar" para interromper temporariamente
-   - "Reiniciar" para voltar ao início
-
-3. **🎵 Configure o Áudio** (opcional)
-   - Ative o toggle "Música" para música de fundo
-   - Use o botão shuffle (🔀) para trocar de música
-
-4. **📊 Acompanhe o Progresso**
-   - Clique no ícone de gráfico (📊) para ver estatísticas
-   - Acompanhe sessões diárias, sequências e histórico
-
-5. **❓ Obtenha Ajuda**
-   - Clique no ícone de ajuda (❓) para instruções
-
-## 🎨 Personalização
-
-### **Modificar Tempos Padrão**
-Edite o arquivo `js/configuracoes.js`:
-```javascript
-const CONFIGURACOES = {
-  tempos: {
-    foco: 25 * 60,           // 25 minutos
-    "descanso-curto": 5 * 60, // 5 minutos
-    "descanso-longo": 15 * 60 // 15 minutos
-  }
-};
+```sh
+npm ci
+npx playwright install chromium --only-shell
+npm test
 ```
 
-### **Personalizar Mensagens**
-Modifique as frases no mesmo arquivo:
-```javascript
-frases: {
-  foco: "Aprimore sua eficiência,<br><strong>concentre-se no essencial</strong>.",
-  "descanso-curto": "Que tal uma pausa?<br><strong>Recarregue suas energias</strong>.",
-  "descanso-longo": "Parabéns pelo foco!<br><strong>Descanso merecido</strong>."
-}
-```
+On Linux hosts missing browser libraries, use `npx playwright install --with-deps chromium --only-shell` for the installation step. To contribute, open an issue or submit a pull request with a reproducible example and the relevant tests.
 
-### **Adicionar Músicas**
-1. Adicione arquivos MP3 na pasta `sons/`
-2. Atualize o array em `js/reprodutor-musica.js`:
-```javascript
-this.musicas = [
-  "sons/musica1.mp3",
-  "sons/musica2.mp3",
-  "sons/sua-nova-musica.mp3"
-];
-```
+## Origin and credits
 
-## 📊 Estatísticas e Dados
+[Danilo Silva](https://github.com/ddcsilva) developed ConcentraMais as an educational portfolio project. The [first layout](https://github.com/ddcsilva/ConcentraMais/blob/6076423/src/index.html) describes its educational purpose, and the [original README](https://github.com/ddcsilva/ConcentraMais/blob/c0872ff/README.md) documents the initial timer and music controls. The repository history identifies no specific course, tutorial or article as its source.
 
-### **Dados Coletados**
-- Número de sessões completadas
-- Tempo total focado (em minutos)
-- Sequências de dias consecutivos
-- Histórico dos últimos 7 dias
-- Melhor sequência já alcançada
+- The Pomodoro Technique was created by Francesco Cirillo.
+- The [earlier project documentation](https://github.com/ddcsilva/ConcentraMais/blob/f503d0a/README.md) credits [Pixabay](https://pixabay.com/) for the music. Individual track links and license records were not included.
+- [Montserrat](https://github.com/JulietaUla/Montserrat) is bundled via [Fontsource](https://fontsource.org/fonts/montserrat) under the [SIL Open Font License](fontes/OFL.txt). Earlier versions used Google Fonts and Font Awesome.
 
-### **Privacidade**
-- ✅ Todos os dados ficam no seu dispositivo (LocalStorage)
-- ✅ Nenhuma informação é enviada para servidores
-- ✅ Você pode exportar ou apagar seus dados a qualquer momento
-
-## 🤝 Contribuindo
-
-Contribuições são muito bem-vindas! Aqui está como você pode ajudar:
-
-### **Reportar Bugs**
-1. Vá para a [página de Issues](https://github.com/ddcsilva/concentramais/issues)
-2. Clique em "New Issue"
-3. Descreva o problema detalhadamente
-
-### **Sugerir Funcionalidades**
-1. Abra uma [nova Issue](https://github.com/ddcsilva/concentramais/issues)
-2. Use o template de "Feature Request"
-3. Explique como a funcionalidade ajudaria os usuários
-
-### **Enviar Código**
-1. **Fork** o projeto
-2. Crie uma **branch** para sua feature (`git checkout -b feature/AmazingFeature`)
-3. **Commit** suas mudanças (`git commit -m 'Add some AmazingFeature'`)
-4. **Push** para a branch (`git push origin feature/AmazingFeature`)
-5. Abra um **Pull Request**
-
-## 📝 Licença
-
-Este projeto está licenciado sob a **MIT License** - veja o arquivo [LICENSE](LICENSE) para detalhes.
-
-### **Licença de Músicas**
-As músicas utilizadas são provenientes do [Pixabay](https://pixabay.com/pt), plataforma que oferece conteúdo livre de royalties para uso comercial e pessoal.
-
-## 👨‍💻 Autor
-
-**Danilo Silva**
-
-- 📧 Email: [danilo.silva@msn.com](mailto:danilo.silva@msn.com)
-- 💼 LinkedIn: [linkedin.com/in/ddcsilva](https://www.linkedin.com/in/ddcsilva/)
-- 🐱 GitHub: [@ddcsilva](https://github.com/ddcsilva)
-
-## 🙏 Agradecimentos
-
-- 🍅 **Francesco Cirillo** - Criador da Técnica Pomodoro
-- 🎵 **Pixabay** - Músicas livres de royalties
-- 🎨 **Font Awesome** - Ícones utilizados na interface
-- 📝 **Google Fonts** - Fonte Montserrat
-
-## 🔮 Roadmap
-
-### **Próximas Funcionalidades**
-- [ ] 🌙 Modo escuro/claro
-- [ ] 🎨 Temas personalizáveis
-- [ ] 📱 Progressive Web App (PWA)
-- [ ] 🔄 Sincronização na nuvem
-- [ ] 📈 Relatórios semanais/mensais
-- [ ] 🎯 Sistema de metas e conquistas
-- [ ] 🤖 Integração com APIs de produtividade
-- [ ] 🔔 Notificações push
-
----
-
-<div align="center">
-
-**⭐ Se este projeto te ajudou, considere dar uma estrela!**
-
-[![GitHub stars](https://img.shields.io/github/stars/ddcsilva/concentramais?style=social)](https://github.com/ddcsilva/concentramais/stargazers)
-[![GitHub forks](https://img.shields.io/github/forks/ddcsilva/concentramais?style=social)](https://github.com/ddcsilva/concentramais/network)
-
-**Feito com ❤️ e ☕ por [Danilo Silva](https://github.com/ddcsilva)**
-
-</div>
+[Danilo Silva on LinkedIn](https://www.linkedin.com/in/ddcsilva/) · [MIT license for the code](LICENSE)
