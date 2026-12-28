@@ -10,17 +10,17 @@ const CONFIGURACOES = {
     "descanso-longo": "Aproveite a pausa para relaxar.",
   },
   caminhosSons: {
-    iniciar: "sons/start.wav",
-    pausar: "sons/pause.wav",
-    termino: "sons/finish.mp3",
+    iniciar: "sons/alertas/open_001.wav",
+    pausar: "sons/alertas/close_001.wav",
+    termino: "sons/alertas/confirmation_002.wav",
   },
   // Volumes relativos à faixa mais suave, medidos com EBU R128.
   musicas: [
-    { caminho: "sons/lofi/calm-currents.mp3", volume: 0.319 },
-    { caminho: "sons/lofi/tokyo-sunset.mp3", volume: 0.338 },
-    { caminho: "sons/lofi/lucid.mp3", volume: 0.186 },
-    { caminho: "sons/lofi/peaceful-drift.mp3", volume: 0.350 },
-    { caminho: "sons/lofi/waiting-around.mp3", volume: 0.199 },
-    { caminho: "sons/lofi/down-time.mp3", volume: 0.192 },
+    { titulo: "Calm Currents", caminho: "sons/lofi/calm-currents.mp3", volume: 0.319 },
+    { titulo: "Tokyo Sunset", caminho: "sons/lofi/tokyo-sunset.mp3", volume: 0.338 },
+    { titulo: "Lucid", caminho: "sons/lofi/lucid.mp3", volume: 0.186 },
+    { titulo: "Peaceful Drift", caminho: "sons/lofi/peaceful-drift.mp3", volume: 0.35 },
+    { titulo: "Waiting Around", caminho: "sons/lofi/waiting-around.mp3", volume: 0.199 },
+    { titulo: "Down Time", caminho: "sons/lofi/down-time.mp3", volume: 0.192 },
   ],
 };

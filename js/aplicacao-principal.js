@@ -2,7 +2,7 @@ class ConcentraMais {
   constructor() {
     this.tela = new ControladorInterface();
     this.musicaAtiva = false;
-    this.sons = new GerenciadorSons();
+    this.sons = new GerenciadorSons(document.querySelector("#sons-temporizador"));
     this.dados = new GerenciadorEstatisticas();
     this.notificacoes = new GerenciadorNotificacoes(document.querySelector("#notificacoes"), (mensagem) =>
       this.tela.avisar(mensagem),
@@ -12,6 +12,7 @@ class ConcentraMais {
       this.tela.shuffle.disabled = true;
       this.tela.avisar("Não foi possível tocar a música. Tente novamente.");
     });
+    this.tela.mostrarFaixa(this.musica.atual);
     this.timer = new Temporizador(
       (segundos, total) => this.tela.atualizarTempo(segundos, total),
       (modo, termino) => this.concluir(modo, termino),
@@ -34,7 +35,10 @@ class ConcentraMais {
       if (this.tela.musica.checked) this.musica.tocar();
       else this.musica.pausar();
     });
-    this.tela.shuffle.addEventListener("click", () => this.musica.trocarMusicaAleatoria());
+    this.tela.shuffle.addEventListener("click", () => {
+      this.musica.trocarMusicaAleatoria();
+      this.tela.mostrarFaixa(this.musica.atual);
+    });
     document.querySelector("#botao-estatisticas").addEventListener("click", () => {
       this.atualizarEstatisticas();
       this.tela.estatisticas.showModal();
@@ -52,15 +56,15 @@ class ConcentraMais {
         this.atualizarData();
       }
     });
-    window.addEventListener("storage", () => {
-      if (this.tela.estatisticas.open) this.atualizarEstatisticas();
+    window.addEventListener("storage", (evento) => {
+      if (evento.key === null || evento.key === GerenciadorEstatisticas.chave) this.atualizarEstatisticas();
     });
   }
 
   atualizarData() {
     const agora = new Date();
     document.querySelector("#ano-atual").textContent = agora.getFullYear();
-    if (this.tela.estatisticas.open) this.atualizarEstatisticas();
+    this.atualizarEstatisticas();
     const amanha = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate() + 1);
     clearTimeout(this.virada);
     this.virada = setTimeout(() => this.atualizarData(), amanha - agora);
@@ -107,7 +111,7 @@ class ConcentraMais {
     let mensagem = "Descanso concluído. Hora de voltar ao foco!";
     if (modo === "foco") {
       this.dados.registrarSessaoCompleta(this.timer.duracao / 60, termino);
-      if (this.tela.estatisticas.open) this.atualizarEstatisticas();
+      this.atualizarEstatisticas();
       mensagem = "Sessão de foco concluída. Hora de descansar!";
       if (this.dados.temporario) mensagem += " Dados salvos apenas nesta aba.";
     }

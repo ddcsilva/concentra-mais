@@ -9,10 +9,17 @@ ConcentraMais is a Pomodoro timer with a Brazilian Portuguese interface. Work in
 
 [Try the timer](https://ddcsilva.github.io/ConcentraMais/) · [Run locally](#getting-started) · [Report an issue](https://github.com/ddcsilva/ConcentraMais/issues)
 
+![A focus session with 15 minutes and 17 seconds left, 75 minutes of completed focus today and Calm Currents playing](docs/foco.png)
+
+<details>
+<summary>Mobile views of a short break and weekly statistics</summary>
+
 <p>
-  <img src="docs/foco.png" width="60%" alt="Focus session with 15 minutes and 17 seconds left, a progress ring and music controls" />
-  <img src="docs/estatisticas.png" width="37.5%" alt="Mobile statistics with sample data showing three sessions today, a four-day streak and a seven-day chart" />
+  <img src="docs/descanso.png" width="43%" alt="The five-minute break timer with its green progress ring" />
+  <img src="docs/estatisticas.png" width="43%" alt="Sample history with three sessions today and a four-day streak" />
 </p>
+
+</details>
 
 ## Using the timer
 
@@ -22,12 +29,12 @@ ConcentraMais is a Pomodoro timer with a Brazilian Portuguese interface. Work in
 | Descanso Curto | 5 min | No |
 | Descanso Longo | 15 min | No |
 
-1. Choose **Foco** and press **Iniciar**. The ring fills as time passes. The browser tab shows the remaining time.
-2. Turn on **Música** to play a looping track. The shuffle button switches between six lo-fi tracks by HoliznaCC0. **Pausar** pauses both music and timer. Choose **Retomar** to continue or **Reiniciar** to start over.
+1. Choose **Foco** and press **Iniciar**. The ring fills as time passes. The browser tab shows the remaining time. **Foco hoje** adds up the focus sessions you have finished today.
+2. Turn on **Música lo-fi** to play the track shown below the clock. It loops until you switch tracks or stop playback. The shuffle button switches between six lo-fi tracks by HoliznaCC0. **Pausar** pauses both music and timer. Choose **Retomar** to continue or **Reiniciar** to start over.
 3. At `00:00`, choose a break and press **Iniciar**. The next session starts only when you choose it.
 4. Open the chart to see today's focus time, the last seven days, streaks and lifetime totals. **Exportar JSON** downloads your records. **Resetar** asks for confirmation before clearing them.
 
-The bell enables completion alerts for the current tab on supported browsers. Keep the page open. Closing or refreshing it ends the active countdown. A suspended browser may delay sounds and notifications.
+Use the speaker button to mute or restore the start, pause and finish sounds independently of the music. The bell enables browser notifications for the current tab on supported browsers. Keep the page open. Closing or refreshing it ends the active countdown. A suspended browser may delay sounds and notifications.
 
 <a id="como-usar"></a>
 
@@ -50,11 +57,11 @@ Open [http://127.0.0.1:8000](http://127.0.0.1:8000). Select **Descanso Curto** a
 - **Storage limits.** History belongs to the current browser profile and site origin. If the browser blocks storage or existing records cannot be read, a warning appears and new results stay in memory. Export them before leaving the tab.
 - **Interface.** HTML dialogs handle keyboard focus and Escape. CSS adapts the layout and colors to the screen and selected mode. The page loads its scripts, icons, font and audio locally, with no build step or backend.
 
-To customize durations in seconds, messages or audio paths, edit [js/configuracoes.js](js/configuracoes.js). Keep the duration labels in the help dialog and the tests in sync. For a new track, add the file to [sons/lofi](sons/lofi/), set its path and playback volume in `musicas`, and record its source, license and checksum below.
+To customize durations in seconds, messages or audio paths, edit [js/configuracoes.js](js/configuracoes.js). Keep the duration labels in the help dialog and the tests in sync. For a new track, add the file to [sons/lofi](sons/lofi/), set its title, path and playback volume in `musicas`, and record its source, license and checksum below.
 
 ## Tests
 
-The [Playwright suite](tests/concentra-mais.spec.js) runs in Chromium and Firefox with a controlled clock to test full sessions, missed ticks, midnight rollover, storage failures, JSON export, keyboard navigation, audio and notification permissions. The permission test simulates the browser notification API.
+The [Playwright suite](tests/concentra-mais.spec.js) runs in Chromium and Firefox with a controlled clock to test full sessions, missed ticks, midnight rollover, storage failures, JSON export, keyboard navigation, music playback, timer cues, muting and notification permissions. The permission test simulates the browser notification API.
 
 Use Node.js 24, npm and Python 3 from the repository root. The test runner starts its own server on port 8185.
 
@@ -66,17 +73,28 @@ npm test
 
 On Linux hosts missing browser libraries, use `npx playwright install --with-deps chromium firefox --only-shell` for the installation step. To contribute, open an issue or submit a pull request with a reproducible example and the relevant tests.
 
-For Safari, run the [Safari smoke test](https://github.com/ddcsilva/ConcentraMais/actions/workflows/safari.yml) manually in GitHub Actions. It uses Apple's SafariDriver on macOS to check all three modes, pause and resume, reset, completion, persistence after reload, the weekly chart and dialogs. It shortens one focus session to two seconds in the test browser only.
+For Safari, run the [Safari smoke test](https://github.com/ddcsilva/ConcentraMais/actions/workflows/safari.yml) manually in GitHub Actions. It uses Apple's SafariDriver on macOS to check all three modes, pause and resume, reset, timer sounds, completion, persistence after reload, the weekly chart and dialogs. It shortens one focus session to two seconds in the test browser only.
 
 ## Origin and credits
 
 [Danilo Silva](https://github.com/ddcsilva) developed ConcentraMais as an educational portfolio project. The [first layout](https://github.com/ddcsilva/ConcentraMais/blob/6076423/src/index.html) describes its educational purpose, and the [original README](https://github.com/ddcsilva/ConcentraMais/blob/c0872ff/README.md) documents the initial timer and music controls. The repository history identifies no specific course, tutorial or article as its source.
 
 - The Pomodoro Technique was created by Francesco Cirillo.
+- [Kenney](https://kenney.nl/) created the [timer sound effects](#timer-sound-effects).
 - [HoliznaCC0](https://freemusicarchive.org/music/holiznacc0/) created the [six lo-fi tracks](#music-credits-and-license-evidence).
 - [Montserrat](https://github.com/JulietaUla/Montserrat) is bundled via [Fontsource](https://fontsource.org/fonts/montserrat) under the [SIL Open Font License](fontes/OFL.txt). Earlier versions used Google Fonts and Font Awesome.
 
 [Danilo Silva on LinkedIn](https://www.linkedin.com/in/ddcsilva/) · [MIT license for the code](LICENSE)
+
+## Timer sound effects
+
+The three cues come from [Interface Sounds 1.0 by Kenney](https://kenney.nl/assets/interface-sounds), dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The [included notice](sons/alertas/LICENSE.txt) preserves the creator's credits and terms. The WAV files match [Calinou's packaged copy](https://github.com/Calinou/kenney-interface-sounds/tree/4596a49eaf5a533948d49a47467f606bcdea70ff/addons/kenney_interface_sounds) byte for byte.
+
+| Timer action | File | Source |
+| --- | --- | --- |
+| Start or resume | [open_001.wav](sons/alertas/open_001.wav) | [Kenney / open_001](https://github.com/Calinou/kenney-interface-sounds/blob/4596a49eaf5a533948d49a47467f606bcdea70ff/addons/kenney_interface_sounds/open_001.wav) |
+| Pause | [close_001.wav](sons/alertas/close_001.wav) | [Kenney / close_001](https://github.com/Calinou/kenney-interface-sounds/blob/4596a49eaf5a533948d49a47467f606bcdea70ff/addons/kenney_interface_sounds/close_001.wav) |
+| Finish a focus session or break | [confirmation_002.wav](sons/alertas/confirmation_002.wav) | [Kenney / confirmation_002](https://github.com/Calinou/kenney-interface-sounds/blob/4596a49eaf5a533948d49a47467f606bcdea70ff/addons/kenney_interface_sounds/confirmation_002.wav) |
 
 ## Music credits and license evidence
 
@@ -91,10 +109,10 @@ All six background tracks come from [Public Domain Lofi](https://freemusicarchiv
 | [Waiting Around](https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/waiting-around-lofi-calm/) | `sons/lofi/waiting-around.mp3` | 238388 |
 | [Down Time](https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/down-time-lofi-peaceful-mp3/) | `sons/lofi/down-time.mp3` | 275832 |
 
-The MP3 files retain their original audio and metadata. The player adjusts volume at playback to reduce loudness changes when switching tracks. To verify the local files against the [recorded SHA-256 checksums](sons/lofi/SHA256SUMS), run this command from the repository root.
+The MP3 files retain their original audio and metadata. The player adjusts volume at playback to reduce loudness changes when switching tracks. GitHub Actions verifies the SHA-256 checksums for [music](sons/lofi/SHA256SUMS) and [timer sounds](sons/alertas/SHA256SUMS). To repeat the check locally, run the following command from the repository root.
 
 ```sh
-sha256sum -c sons/lofi/SHA256SUMS
+sha256sum -c sons/lofi/SHA256SUMS sons/alertas/SHA256SUMS
 ```
 
-[Earlier versions](https://github.com/ddcsilva/ConcentraMais/blob/7011ea3/README.md#music-credits-and-license-evidence) credited Pixabay and FASSounds. Those files are no longer part of the current playlist. The timer's start, pause and finish cues are separate from these tracks.
+[Earlier versions](https://github.com/ddcsilva/ConcentraMais/blob/7011ea3/README.md#music-credits-and-license-evidence) credited Pixabay and FASSounds. Those files are no longer part of the current playlist.

@@ -46,6 +46,20 @@ if __name__ == "__main__":
         print(result["capabilities"])
         request(session + "/url", {"url": "http://127.0.0.1:8185/"})
         wait_for("#temporizador", "25:00")
+        script("""
+          window.cues = [];
+          const play = HTMLMediaElement.prototype.play;
+          HTMLMediaElement.prototype.play = async function () {
+            const file = this.src.split("/").pop();
+            try {
+              await play.call(this);
+              window.cues.push(file);
+            } catch (error) {
+              window.cues.push(error.name + " " + file);
+              throw error;
+            }
+          };
+        """)
         click('[data-modo="descanso-longo"]')
         wait_for("#temporizador", "15:00")
         click('[data-modo="descanso-curto"]')
@@ -70,6 +84,15 @@ if __name__ == "__main__":
         click("#iniciar-pausar")
         wait_for("#estado", "Concluído")
         wait_for("#temporizador", "00:00")
+        for _ in range(20):
+            cues = script("return window.cues")
+            if len(cues) >= 6:
+                break
+            time.sleep(0.25)
+        assert cues == ["open_001.wav", "close_001.wav"] * 2 + [
+            "open_001.wav", "confirmation_002.wav"
+        ], cues
+        print("PASS timer sound playback", cues)
         request(session + "/refresh", {})
         click("#botao-estatisticas")
         wait_for("#sessoes-hoje", "1")

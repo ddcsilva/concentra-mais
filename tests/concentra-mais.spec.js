@@ -249,3 +249,49 @@ test("outra aba recebe as sessões e a limpeza do histórico", async ({ page, co
   await page.click("#resetar-estatisticas");
   await expect(outra.locator("#total-sessoes")).toHaveText("0");
 });
+
+test("uma pausa imediata permite retomar ou reiniciar", async ({ page }) => {
+  await page.goto("/");
+  await page.click("#iniciar-pausar");
+  await page.click("#iniciar-pausar");
+  await expect(page.locator("#estado")).toHaveText("Pausado");
+  await expect(page.locator("#reiniciar")).toBeEnabled();
+  await page.click("#reiniciar");
+  await expect(page.locator("#estado")).toHaveText("Pronto");
+});
+
+test("reproduz cada efeito do temporizador e respeita o controle de som", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.efeitos = [];
+    window.Audio = class extends Audio {
+      // O navegador pode emitir "playing" mais de uma vez para uma única reprodução.
+      async play() {
+        await super.play();
+        if (this.currentSrc.includes("/sons/alertas/")) window.efeitos.push(this.currentSrc.split("/").pop());
+      }
+    };
+  });
+  await page.goto("/");
+  const efeitos = () => page.evaluate(() => window.efeitos);
+  const som = page.getByRole("button", { name: "Sons do temporizador" });
+  await page.click("#iniciar-pausar");
+  await expect.poll(efeitos).toEqual(["open_001.wav"]);
+  await page.click("#iniciar-pausar");
+  await expect.poll(efeitos).toEqual(["open_001.wav", "close_001.wav"]);
+  await som.click();
+  await expect(som).toHaveAttribute("aria-pressed", "false");
+  await page.click("#iniciar-pausar");
+  await page.getByRole("switch").press("Space");
+  await expect(page.locator("#botao-shuffle")).toBeEnabled();
+  await som.click();
+  await page.clock.fastForward(25 * minuto);
+  await expect.poll(efeitos).toEqual(["open_001.wav", "close_001.wav", "confirmation_002.wav"]);
+  await expect(page.locator("#resumo-hoje")).toHaveText("25 min");
+});
+
+test("um efeito bloqueado não interrompe a sessão", async ({ page }) => {
+  await page.route("**/sons/alertas/*.wav", (route) => route.abort());
+  await page.goto("/");
+  await concluirFoco(page);
+  await expect(page.locator("#resumo-hoje")).toHaveText("25 min");
+});

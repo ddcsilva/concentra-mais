@@ -1,0 +1,486 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100%" height="100%">
+<title>Entardecer nas montanhas</title>
+<defs>
+  <linearGradient id="ceu" x2="0" y2="1">
+    <stop stop-color="#11152e"/>
+    <stop offset=".24" stop-color="#332e69"/>
+    <stop offset=".49" stop-color="#7660b8"/>
+    <stop offset=".61" stop-color="#c781b0"/>
+    <stop offset=".71" stop-color="#ffa892"/>
+  </linearGradient>
+  <linearGradient id="agua" x2="0" y2="1">
+    <stop stop-color="#8776c4"/>
+    <stop offset=".35" stop-color="#41387c"/>
+    <stop offset="1" stop-color="#10112a"/>
+  </linearGradient>
+  <linearGradient id="sombra" x2="0" y2="1">
+    <stop stop-color="#060821" stop-opacity="0"/>
+    <stop offset="1" stop-color="#060821" stop-opacity=".92"/>
+  </linearGradient>
+  <radialGradient id="luz">
+    <stop stop-color="#ffd9c6" stop-opacity=".75"/>
+    <stop offset=".23" stop-color="#ffb6cc" stop-opacity=".36"/>
+    <stop offset="1" stop-color="#dd9fff" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="aurora">
+    <stop stop-color="#eca2ac" stop-opacity=".8"/>
+    <stop offset="1" stop-color="#e58ac7" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="rastro" x2="1" y2="0">
+    <stop stop-color="#fff"/>
+    <stop offset="1" stop-color="#ecacff" stop-opacity="0"/>
+  </linearGradient>
+  <path id="estrela" d="M0-7Q.45-.45 5 0Q.45.45 0 7Q-.45.45-5 0Q-.45-.45 0-7"/>
+  <path id="nuvem" d="M0 2l98-6q12-8 42-6 31-20 82-12 38-19 75-8 11-10 24-8 16-28 71-17 27-18 52-12 34-25 98-22l-8 27-84 20 54 3-188 22 29 3-87 4-30 5 59 2Z"/>
+  <path id="pinheiro" d="M0-100l-4 21 2-1-5 11 3-1-5 8 3-1-6 13 5-1-3 7-6 8 7-2-1 4-7 10 6-1-9 13 7-2-2 4 13-4v14h4v-14l13 4-2-5 7 2-10-14 6 3-7-14 6 2-7-12 4 1-7-15 3 1-4-10 3 1-4-10 1 1Z"/>
+  <pattern id="estrelas" fill="#ffe7fb" width="437" height="263" patternUnits="userSpaceOnUse">
+    <circle cx="300" cy="124" r=".7" opacity=".8"/>
+    <circle cx="369" cy="195" r=".8" opacity=".6"/>
+    <circle cx="194" cy="64" r=".5" opacity=".6"/>
+    <circle cx="258" cy="146" r=".5" opacity=".9"/>
+    <circle cx="124" cy="214" r=".8" opacity=".4"/>
+    <circle cx="176" cy="213" r=".4" opacity=".3"/>
+    <circle cx="63" cy="13" r=".6" opacity=".8"/>
+    <circle cx="38" cy="175" r=".8" opacity=".6"/>
+    <circle cx="160" cy="182" r=".4" opacity=".7"/>
+    <circle cx="203" cy="49" r=".5" opacity=".4"/>
+    <circle cx="79" cy="99" r=".7" opacity=".5"/>
+    <circle cx="204" cy="150" r=".6" opacity=".6"/>
+    <circle cx="211" cy="102" r=".4" opacity=".5"/>
+    <circle cx="30" cy="15" r=".8" opacity=".8"/>
+    <circle cx="274" cy="172" r=".5" opacity=".2"/>
+    <circle cx="431" cy="256" r=".7" opacity=".3"/>
+    <circle cx="27" cy="132" r=".9" opacity=".6"/>
+    <circle cx="29" cy="203" r=".6" opacity=".6"/>
+    <circle cx="312" cy="85" r=".4" opacity=".8"/>
+    <circle cx="158" cy="82" r=".6" opacity=".5"/>
+    <circle cx="278" cy="106" r=".9" opacity=".4"/>
+    <circle cx="295" cy="39" r=".7" opacity=".8"/>
+    <circle cx="209" cy="92" r=".7" opacity=".8"/>
+    <circle cx="282" cy="16" r=".6" opacity=".8"/>
+    <circle cx="257" cy="258" r=".3" opacity=".3"/>
+    <circle cx="231" cy="44" r=".7" opacity=".2"/>
+    <circle cx="411" cy="181" r=".4" opacity=".5"/>
+    <circle cx="148" cy="71" r=".9" opacity=".6"/>
+    <circle cx="116" cy="41" r=".7" opacity=".4"/>
+    <circle cx="27" cy="154" r=".8" opacity=".3"/>
+    <circle cx="53" cy="32" r=".9" opacity=".6"/>
+    <circle cx="415" cy="20" r=".4" opacity=".4"/>
+    <circle cx="68" cy="52" r=".7" opacity=".8"/>
+    <circle cx="97" cy="34" r=".4" opacity=".6"/>
+    <circle cx="349" cy="157" r=".4" opacity=".4"/>
+    <circle cx="144" cy="48" r=".4" opacity=".8"/>
+    <circle cx="237" cy="21" r=".8" opacity=".5"/>
+    <circle cx="65" cy="183" r=".6" opacity=".6"/>
+    <circle cx="321" cy="136" r=".4" opacity=".3"/>
+    <circle cx="202" cy="66" r=".8" opacity=".6"/>
+    <circle cx="245" cy="141" r=".8" opacity=".7"/>
+    <circle cx="149" cy="210" r=".5" opacity=".5"/>
+    <circle cx="325" cy="166" r=".8" opacity=".2"/>
+    <circle cx="371" cy="43" r=".5" opacity=".4"/>
+    <circle cx="330" cy="145" r=".6" opacity=".7"/>
+    <circle cx="409" cy="47" r=".5" opacity=".7"/>
+    <circle cx="280" cy="120" r=".5" opacity=".3"/>
+    <circle cx="332" cy="30" r=".5" opacity=".6"/>
+    <circle cx="400" cy="164" r=".6" opacity=".9"/>
+    <circle cx="402" cy="64" r=".5" opacity=".3"/>
+    <circle cx="165" cy="193" r=".4" opacity=".2"/>
+    <circle cx="196" cy="44" r=".4" opacity=".8"/>
+    <circle cx="400" cy="85" r=".5" opacity=".8"/>
+    <circle cx="152" cy="250" r=".8" opacity=".5"/>
+    <circle cx="150" cy="51" r=".3" opacity=".6"/>
+    <circle cx="263" cy="229" r=".5" opacity=".8"/>
+    <circle cx="388" cy="71" r=".3" opacity=".7"/>
+    <circle cx="336" cy="55" r=".5" opacity=".3"/>
+    <circle cx="422" cy="183" r=".3" opacity=".6"/>
+    <circle cx="139" cy="254" r=".8" opacity=".6"/>
+    <circle cx="336" cy="238" r=".5" opacity=".3"/>
+    <circle cx="171" cy="142" r=".6" opacity=".8"/>
+    <circle cx="424" cy="173" r=".4" opacity=".2"/>
+    <circle cx="116" cy="120" r=".8" opacity=".4"/>
+    <circle cx="333" cy="101" r=".3" opacity=".7"/>
+    <circle cx="119" cy="187" r=".3" opacity=".2"/>
+    <circle cx="394" cy="168" r=".3" opacity=".4"/>
+    <circle cx="310" cy="225" r=".5" opacity=".8"/>
+    <circle cx="77" cy="25" r=".8" opacity=".4"/>
+    <circle cx="123" cy="221" r=".5" opacity=".6"/>
+    <circle cx="435" cy="255" r=".4" opacity=".5"/>
+    <circle cx="241" cy="97" r=".6" opacity=".8"/>
+    <circle cx="413" cy="41" r=".7" opacity=".6"/>
+    <circle cx="249" cy="39" r=".3" opacity=".5"/>
+    <circle cx="139" cy="183" r=".5" opacity=".7"/>
+    <circle cx="415" cy="1" r=".6" opacity=".8"/>
+    <circle cx="233" cy="19" r=".5" opacity=".7"/>
+    <circle cx="344" cy="106" r=".4" opacity=".5"/>
+    <circle cx="138" cy="137" r=".4" opacity=".4"/>
+    <circle cx="89" cy="101" r=".4" opacity=".6"/>
+    <circle cx="26" cy="176" r=".7" opacity=".8"/>
+    <circle cx="38" cy="3" r=".3" opacity=".9"/>
+    <circle cx="301" cy="181" r=".8" opacity=".7"/>
+    <circle cx="232" cy="216" r=".7" opacity=".8"/>
+    <circle cx="240" cy="125" r=".4" opacity=".6"/>
+  </pattern>
+  <pattern id="ondas" fill="#ffcbdb" width="283" height="69" patternUnits="userSpaceOnUse">
+    <path d="M71 58l15 -1-17 1z" opacity=".5"/>
+    <path d="M86 20l42 -1-17 1z" opacity=".3"/>
+    <path d="M199 37l63 -1-17 1z" opacity=".7"/>
+    <path d="M93 62l68 -1-17 1z" opacity=".5"/>
+    <path d="M131 33l31 -1-17 1z" opacity=".3"/>
+    <path d="M160 63l73 -1-17 1z" opacity=".4"/>
+    <path d="M246 34l43 -1-17 1z" opacity=".2"/>
+    <path d="M41 3l81 -1-17 1z" opacity=".4"/>
+    <path d="M127 58l69 -1-17 1z" opacity=".3"/>
+    <path d="M246 7l38 -1-17 1z" opacity=".7"/>
+    <path d="M210 62l11 -1-17 1z" opacity=".6"/>
+    <path d="M196 31l39 -1-17 1z" opacity=".6"/>
+    <path d="M193 59l35 -1-17 1z" opacity=".6"/>
+    <path d="M207 11l40 -1-17 1z" opacity=".6"/>
+    <path d="M220 18l23 -1-17 1z" opacity=".5"/>
+    <path d="M56 12l57 -1-17 1z" opacity=".4"/>
+    <path d="M247 19l61 -1-17 1z" opacity=".4"/>
+    <path d="M186 26l52 -1-17 1z" opacity=".6"/>
+    <path d="M146 57l37 -1-17 1z" opacity=".2"/>
+    <path d="M62 43l55 -1-17 1z" opacity=".3"/>
+    <path d="M86 13l60 -1-17 1z" opacity=".3"/>
+    <path d="M246 64l58 -1-17 1z" opacity=".7"/>
+    <path d="M244 18l22 -1-17 1z" opacity=".8"/>
+    <path d="M105 57l60 -1-17 1z" opacity=".4"/>
+    <path d="M125 2l61 -1-17 1z" opacity=".4"/>
+    <path d="M228 50l26 -1-17 1z" opacity=".6"/>
+    <path d="M110 5l31 -1-17 1z" opacity=".2"/>
+    <path d="M232 38l69 -1-17 1z" opacity=".6"/>
+    <path d="M247 8l21 -1-17 1z" opacity=".4"/>
+    <path d="M61 53l52 -1-17 1z" opacity=".6"/>
+    <path d="M97 10l62 -1-17 1z" opacity=".8"/>
+    <path d="M175 9l18 -1-17 1z" opacity=".3"/>
+  </pattern>
+</defs>
+<svg width="100%" height="100%" viewBox="0 0 1600 1000" preserveAspectRatio="none">
+  <rect width="1600" height="1000" fill="url(#ceu)"/>
+  <ellipse cx="370" cy="575" rx="510" ry="330" fill="url(#aurora)"/>
+  <ellipse cx="1450" cy="670" rx="380" ry="235" fill="url(#aurora)" opacity=".6"/>
+  <g fill="#fff6f2">
+    <rect width="1600" y="88" height="415" fill="url(#estrelas)"/>
+    <use xlink:href="#estrela" transform="translate(726 172) scale(.8)" opacity=".5"/>
+    <use xlink:href="#estrela" transform="translate(1524 340) scale(.6)" opacity=".5"/>
+    <use xlink:href="#estrela" transform="translate(1240 138) scale(.6)" opacity=".9"/>
+    <use xlink:href="#estrela" transform="translate(990 276) scale(.8)" opacity=".8"/>
+    <use xlink:href="#estrela" transform="translate(116 187) scale(.8)" opacity=".4"/>
+    <use xlink:href="#estrela" transform="translate(893 318) scale(.7)" opacity=".8"/>
+    <use xlink:href="#estrela" transform="translate(1226 323) scale(.3)" opacity=".9"/>
+    <use xlink:href="#estrela" transform="translate(1136 205) scale(.8)" opacity=".6"/>
+    <use xlink:href="#estrela" transform="translate(822 237) scale(.4)" opacity=".8"/>
+    <use xlink:href="#estrela" transform="translate(1115 209) scale(.7)" opacity=".8"/>
+    <use xlink:href="#estrela" transform="translate(1304 228) scale(.8)" opacity=".7"/>
+    <use xlink:href="#estrela" transform="translate(1009 185) scale(.6)" opacity=".8"/>
+    <use xlink:href="#estrela" transform="translate(704 116) scale(.9)" opacity=".8"/>
+    <use xlink:href="#estrela" transform="translate(337 103) scale(.5)" opacity=".7"/>
+    <use xlink:href="#estrela" transform="translate(784 117) scale(.4)" opacity=".8"/>
+    <use xlink:href="#estrela" transform="translate(686 368) scale(.8)" opacity=".6"/>
+    <use xlink:href="#estrela" transform="translate(1419 397) scale(.7)" opacity=".4"/>
+    <use xlink:href="#estrela" transform="translate(1183 461) scale(.8)" opacity=".8"/>
+    <use xlink:href="#estrela" transform="translate(489 362) scale(.8)" opacity=".6"/>
+    <use xlink:href="#estrela" transform="translate(475 240) scale(.9)" opacity=".8"/>
+    <use xlink:href="#estrela" transform="translate(443 426) scale(.8)" opacity=".8"/>
+    <use xlink:href="#estrela" transform="translate(835 423) scale(.6)" opacity=".5"/>
+  </g>
+  <path fill="url(#rastro)" d="M1181 294l183-73-181 75Z"/>
+  <path fill="url(#rastro)" d="M144 215l96-38-95 39Z" opacity=".6"/>
+  <ellipse cx="309" cy="342" rx="210" ry="210" fill="url(#luz)"/>
+</svg>
+<svg x="14.8125%" y="26.7%" width="9%" height="15%" viewBox="0 0 100 100">
+  <circle cx="50" cy="50" r="46" fill="none" stroke="#ffdbc1" stroke-width=".5" opacity=".27"/>
+  <circle cx="50" cy="50" r="39" fill="#ffe2d3"/>
+  <path fill="#ffbcba" opacity=".34" d="M18 29Q25 23 36 33L34 43 43 49 39 58 48 68 44 76 28 73 19 68Q6 48 18 29M58 76Q66 59 75 64L76 72 64 79Z"/>
+</svg>
+<svg width="100%" height="100%" viewBox="0 0 1600 1000" preserveAspectRatio="none">
+  <g fill="#fab8ce">
+    <use xlink:href="#nuvem" transform="translate(405 401) scale(-.96 .61)" opacity=".4"/>
+    <use xlink:href="#nuvem" transform="translate(453 363) scale(-.49 .22)" opacity=".43"/>
+    <use xlink:href="#nuvem" transform="translate(131 478) scale(.91 .45)" opacity=".5"/>
+    <use xlink:href="#nuvem" transform="translate(1084 428) scale(1.13 .84)" opacity=".28"/>
+    <use xlink:href="#nuvem" transform="translate(1230 363) scale(.85 .59)" opacity=".17"/>
+    <use xlink:href="#nuvem" transform="translate(880 506) scale(1.45 .53)" opacity=".36"/>
+  </g>
+  <path fill="#ffc6c1" opacity=".54" d="M0 394l125 7 121 2-246 3M5 438l180-1 77 4-100-1-13 2zm1180 0 214-7-13-4 204-5-160 13zM324 513l257-6 85 5z"/>
+  <path fill="#8662a4" d="M0 549l113-68 71 37 54 36 68-19 27 7 97-40 32 9 63-42 94 60 171 32 256-21 99 12 102-38 36 9 91-42 105 43 121-68V741H0z"/>
+  <path fill="#76559b" d="M0 506l192 65 34-3 126 41 127-69 29 10 31-12 67 54 420-33 50-16 48-5 68-33 40 30 58 23 76-47 92-36 45-48 37 9v314H0Z"/>
+  <path fill="#ac7abd" opacity=".65" d="M1479 475l44-48 36 9 41 29-40-13 10 18-44-32-10 12 6 14-21 1zM1097 546l95-41 42 29-40-15-6 13-8-7zM0 506l192 65-85-16 9 8-45-19z"/>
+  <path fill="#534687" d="M0 422l56 37 72 31 54 44 29 4 24 21 57 20 78 40 128 27 343-14 197 12 93-47 46-6 86-36 51-8 66-31 96-2 41-12 83-39v251H0z"/>
+  <path fill="#413876" d="M0 486l94 47 42 41 85 34 134 26 84 37 71-10 99 24 423-27 46-14 198-16 150-66 84-41 90-64v275H0z"/>
+  <path fill="#302b62" d="M0 522l71 51 128 58 81 26 105 14 138 46 498-26 78-26 120-3 102-27 87-5 192-122v234H0z"/>
+  <rect y="708" width="1600" height="292" fill="url(#agua)"/>
+  <rect y="708" width="1600" height="292" fill="url(#ondas)" opacity=".42"/>
+  <ellipse cx="303" cy="753" rx="153" ry="157" fill="url(#luz)" opacity=".69"/>
+  <g fill="#ffcfcd">
+    <path d="M305 774l29 -1 -7 3z" opacity=".2"/>
+    <path d="M316 840l21 -1 -7 2z" opacity=".3"/>
+    <path d="M267 828l28 -1 -22 3z" opacity=".6"/>
+    <path d="M322 770l13 -1 -7 2z" opacity=".2"/>
+    <path d="M281 825l69 -1 -38 2z" opacity=".5"/>
+    <path d="M258 815l77 -1 -34 3z" opacity=".7"/>
+    <path d="M329 854l44 -1 -32 2z" opacity=".6"/>
+    <path d="M305 824l35 -1 -25 2z" opacity=".5"/>
+    <path d="M312 755l50 -1 -24 1z" opacity=".2"/>
+    <path d="M339 814l12 -1 -4 1z" opacity=".4"/>
+    <path d="M251 782l51 -1 -40 3z" opacity=".5"/>
+    <path d="M272 790l23 -1 -14 2z" opacity=".7"/>
+    <path d="M273 836l41 -1 -9 1z" opacity=".6"/>
+    <path d="M290 832l35 -1 -4 2z" opacity=".8"/>
+    <path d="M280 798l67 -1 -58 2z" opacity=".7"/>
+    <path d="M262 847l78 -1 -68 3z" opacity=".6"/>
+    <path d="M255 755l57 -1 -22 2z" opacity=".2"/>
+    <path d="M322 810l46 -1 -45 2z" opacity=".5"/>
+    <path d="M282 850l19 -1 -8 2z" opacity=".7"/>
+    <path d="M287 757l20 -1 -9 1z" opacity=".8"/>
+    <path d="M325 775l48 -1 -36 2z" opacity=".4"/>
+    <path d="M304 842l30 -1 -19 2z" opacity=".3"/>
+    <path d="M264 793l37 -1 -8 1z" opacity=".4"/>
+    <path d="M282 794l71 -1 -17 1z" opacity=".3"/>
+    <path d="M259 747l37 -1 -9 1z" opacity=".5"/>
+    <path d="M254 773l53 -1 -35 3z" opacity=".8"/>
+    <path d="M274 745l35 -1 -6 3z" opacity=".3"/>
+    <path d="M279 783l32 -1 -30 2z" opacity=".6"/>
+    <path d="M270 824l60 -1 -23 3z" opacity=".4"/>
+    <path d="M317 811l42 -1 -26 3z" opacity=".3"/>
+    <path d="M317 816l29 -1 -5 1z" opacity=".7"/>
+    <path d="M241 850l59 -1 -42 2z" opacity=".7"/>
+    <path d="M316 819l45 -1 -37 2z" opacity=".7"/>
+    <path d="M307 857l77 -1 -57 2z" opacity=".8"/>
+    <path d="M253 745l63 -1 -12 2z" opacity=".6"/>
+    <path d="M314 818l18 -1 -14 2z" opacity=".6"/>
+    <path d="M275 838l73 -1 -33 2z" opacity=".8"/>
+    <path d="M309 855l71 -1 -62 2z" opacity=".4"/>
+  </g>
+  <path fill="#272558" d="M0 532Q26 556 83 609T266 680L434 723 0 748ZM1600 581l-199 59-173 32-177 50 549 19Z"/>
+  <g fill="#1a1942">
+    <use xlink:href="#pinheiro" transform="translate(0 612) scale(0.31 0.37)"/>
+    <use xlink:href="#pinheiro" transform="translate(9 616) scale(0.37 0.39)"/>
+    <use xlink:href="#pinheiro" transform="translate(19 620) scale(0.15 0.18)"/>
+    <use xlink:href="#pinheiro" transform="translate(27 624) scale(0.20 0.20)"/>
+    <use xlink:href="#pinheiro" transform="translate(35 627) scale(0.18 0.20)"/>
+    <use xlink:href="#pinheiro" transform="translate(44 631) scale(0.29 0.43)"/>
+    <use xlink:href="#pinheiro" transform="translate(50 634) scale(0.45 0.48)"/>
+    <use xlink:href="#pinheiro" transform="translate(59 638) scale(0.33 0.36)"/>
+    <use xlink:href="#pinheiro" transform="translate(68 642) scale(0.30 0.30)"/>
+    <use xlink:href="#pinheiro" transform="translate(78 646) scale(0.21 0.29)"/>
+    <use xlink:href="#pinheiro" transform="translate(84 649) scale(0.20 0.25)"/>
+    <use xlink:href="#pinheiro" transform="translate(90 652) scale(0.34 0.43)"/>
+    <use xlink:href="#pinheiro" transform="translate(97 655) scale(0.36 0.38)"/>
+    <use xlink:href="#pinheiro" transform="translate(105 658) scale(0.20 0.27)"/>
+    <use xlink:href="#pinheiro" transform="translate(111 661) scale(0.31 0.36)"/>
+    <use xlink:href="#pinheiro" transform="translate(118 664) scale(0.27 0.30)"/>
+    <use xlink:href="#pinheiro" transform="translate(124 667) scale(0.17 0.25)"/>
+    <use xlink:href="#pinheiro" transform="translate(130 669) scale(0.26 0.26)"/>
+    <use xlink:href="#pinheiro" transform="translate(139 673) scale(0.31 0.31)"/>
+    <use xlink:href="#pinheiro" transform="translate(148 677) scale(0.23 0.33)"/>
+    <use xlink:href="#pinheiro" transform="translate(155 680) scale(0.15 0.14)"/>
+    <use xlink:href="#pinheiro" transform="translate(161 683) scale(0.08 0.12)"/>
+    <use xlink:href="#pinheiro" transform="translate(169 686) scale(0.12 0.17)"/>
+    <use xlink:href="#pinheiro" transform="translate(175 689) scale(0.23 0.30)"/>
+    <use xlink:href="#pinheiro" transform="translate(183 693) scale(0.27 0.25)"/>
+    <use xlink:href="#pinheiro" transform="translate(192 696) scale(0.09 0.11)"/>
+    <use xlink:href="#pinheiro" transform="translate(200 700) scale(0.25 0.23)"/>
+    <use xlink:href="#pinheiro" transform="translate(209 704) scale(0.16 0.18)"/>
+    <use xlink:href="#pinheiro" transform="translate(217 707) scale(0.18 0.19)"/>
+    <use xlink:href="#pinheiro" transform="translate(227 712) scale(0.07 0.07)"/>
+    <use xlink:href="#pinheiro" transform="translate(236 716) scale(0.10 0.11)"/>
+    <use xlink:href="#pinheiro" transform="translate(244 719) scale(0.12 0.12)"/>
+    <use xlink:href="#pinheiro" transform="translate(251 722) scale(0.05 0.07)"/>
+    <use xlink:href="#pinheiro" transform="translate(259 726) scale(0.08 0.10)"/>
+    <use xlink:href="#pinheiro" transform="translate(266 729) scale(0.11 0.12)"/>
+    <use xlink:href="#pinheiro" transform="translate(271 731) scale(0.07 0.07)"/>
+    <use xlink:href="#pinheiro" transform="translate(1130 729) scale(0.14 0.22)"/>
+    <use xlink:href="#pinheiro" transform="translate(1138 727) scale(0.25 0.23)"/>
+    <use xlink:href="#pinheiro" transform="translate(1147 726) scale(0.17 0.21)"/>
+    <use xlink:href="#pinheiro" transform="translate(1153 725) scale(0.35 0.36)"/>
+    <use xlink:href="#pinheiro" transform="translate(1159 723) scale(0.38 0.39)"/>
+    <use xlink:href="#pinheiro" transform="translate(1168 722) scale(0.09 0.13)"/>
+    <use xlink:href="#pinheiro" transform="translate(1175 720) scale(0.12 0.14)"/>
+    <use xlink:href="#pinheiro" transform="translate(1182 719) scale(0.14 0.19)"/>
+    <use xlink:href="#pinheiro" transform="translate(1187 718) scale(0.36 0.38)"/>
+    <use xlink:href="#pinheiro" transform="translate(1197 716) scale(0.11 0.13)"/>
+    <use xlink:href="#pinheiro" transform="translate(1204 715) scale(0.21 0.32)"/>
+    <use xlink:href="#pinheiro" transform="translate(1214 713) scale(0.17 0.27)"/>
+    <use xlink:href="#pinheiro" transform="translate(1223 711) scale(0.12 0.17)"/>
+    <use xlink:href="#pinheiro" transform="translate(1230 710) scale(0.10 0.12)"/>
+    <use xlink:href="#pinheiro" transform="translate(1239 708) scale(0.24 0.28)"/>
+    <use xlink:href="#pinheiro" transform="translate(1245 707) scale(0.27 0.39)"/>
+    <use xlink:href="#pinheiro" transform="translate(1252 706) scale(0.43 0.40)"/>
+    <use xlink:href="#pinheiro" transform="translate(1261 704) scale(0.46 0.44)"/>
+    <use xlink:href="#pinheiro" transform="translate(1267 703) scale(0.27 0.33)"/>
+    <use xlink:href="#pinheiro" transform="translate(1274 702) scale(0.18 0.20)"/>
+    <use xlink:href="#pinheiro" transform="translate(1280 701) scale(0.30 0.41)"/>
+    <use xlink:href="#pinheiro" transform="translate(1290 699) scale(0.27 0.31)"/>
+    <use xlink:href="#pinheiro" transform="translate(1299 697) scale(0.42 0.44)"/>
+    <use xlink:href="#pinheiro" transform="translate(1305 696) scale(0.47 0.48)"/>
+    <use xlink:href="#pinheiro" transform="translate(1310 695) scale(0.28 0.27)"/>
+    <use xlink:href="#pinheiro" transform="translate(1315 694) scale(0.49 0.55)"/>
+    <use xlink:href="#pinheiro" transform="translate(1321 693) scale(0.38 0.52)"/>
+    <use xlink:href="#pinheiro" transform="translate(1329 691) scale(0.43 0.44)"/>
+    <use xlink:href="#pinheiro" transform="translate(1337 690) scale(0.23 0.21)"/>
+    <use xlink:href="#pinheiro" transform="translate(1343 689) scale(0.09 0.12)"/>
+    <use xlink:href="#pinheiro" transform="translate(1348 688) scale(0.59 0.58)"/>
+    <use xlink:href="#pinheiro" transform="translate(1354 686) scale(0.35 0.40)"/>
+    <use xlink:href="#pinheiro" transform="translate(1361 685) scale(0.12 0.15)"/>
+    <use xlink:href="#pinheiro" transform="translate(1369 684) scale(0.39 0.51)"/>
+    <use xlink:href="#pinheiro" transform="translate(1374 683) scale(0.34 0.36)"/>
+    <use xlink:href="#pinheiro" transform="translate(1380 682) scale(0.14 0.15)"/>
+    <use xlink:href="#pinheiro" transform="translate(1386 680) scale(0.08 0.12)"/>
+    <use xlink:href="#pinheiro" transform="translate(1393 679) scale(0.34 0.40)"/>
+    <use xlink:href="#pinheiro" transform="translate(1403 677) scale(0.31 0.29)"/>
+    <use xlink:href="#pinheiro" transform="translate(1410 676) scale(0.27 0.37)"/>
+    <use xlink:href="#pinheiro" transform="translate(1418 674) scale(0.39 0.39)"/>
+    <use xlink:href="#pinheiro" transform="translate(1428 672) scale(0.60 0.70)"/>
+    <use xlink:href="#pinheiro" transform="translate(1438 670) scale(0.36 0.39)"/>
+    <use xlink:href="#pinheiro" transform="translate(1443 670) scale(0.44 0.42)"/>
+    <use xlink:href="#pinheiro" transform="translate(1450 668) scale(0.48 0.68)"/>
+    <use xlink:href="#pinheiro" transform="translate(1456 667) scale(0.12 0.13)"/>
+    <use xlink:href="#pinheiro" transform="translate(1464 666) scale(0.41 0.41)"/>
+    <use xlink:href="#pinheiro" transform="translate(1470 664) scale(0.29 0.43)"/>
+    <use xlink:href="#pinheiro" transform="translate(1475 663) scale(0.18 0.19)"/>
+    <use xlink:href="#pinheiro" transform="translate(1484 662) scale(0.21 0.25)"/>
+    <use xlink:href="#pinheiro" transform="translate(1494 660) scale(0.42 0.38)"/>
+    <use xlink:href="#pinheiro" transform="translate(1499 659) scale(0.11 0.14)"/>
+    <use xlink:href="#pinheiro" transform="translate(1507 657) scale(0.23 0.35)"/>
+    <use xlink:href="#pinheiro" transform="translate(1512 656) scale(0.47 0.57)"/>
+    <use xlink:href="#pinheiro" transform="translate(1519 655) scale(0.30 0.43)"/>
+    <use xlink:href="#pinheiro" transform="translate(1529 653) scale(0.58 0.55)"/>
+    <use xlink:href="#pinheiro" transform="translate(1535 652) scale(0.20 0.26)"/>
+    <use xlink:href="#pinheiro" transform="translate(1544 650) scale(0.49 0.57)"/>
+    <use xlink:href="#pinheiro" transform="translate(1550 649) scale(0.24 0.24)"/>
+    <use xlink:href="#pinheiro" transform="translate(1558 648) scale(0.39 0.42)"/>
+    <use xlink:href="#pinheiro" transform="translate(1565 646) scale(0.63 0.79)"/>
+    <use xlink:href="#pinheiro" transform="translate(1572 645) scale(0.55 0.61)"/>
+    <use xlink:href="#pinheiro" transform="translate(1579 644) scale(0.79 0.78)"/>
+    <use xlink:href="#pinheiro" transform="translate(1584 643) scale(0.36 0.37)"/>
+    <use xlink:href="#pinheiro" transform="translate(1593 641) scale(0.18 0.18)"/>
+    <use xlink:href="#pinheiro" transform="translate(1600 640) scale(0.43 0.58)"/>
+    <path d="M0 593l180 89 84 43 62 14-326 28ZM1600 617l-236 53-141 28-60 17-96 16 533 36Z"/>
+  </g>
+  <path fill="#171637" d="M1140 767l91-28 88-20 122-18 159-48v115z"/>
+  <g fill="#12132f">
+    <use xlink:href="#pinheiro" transform="translate(1189 747) scale(0.27 0.30)"/>
+    <use xlink:href="#pinheiro" transform="translate(1199 746) scale(0.19 0.23)"/>
+    <use xlink:href="#pinheiro" transform="translate(1211 744) scale(0.77 0.80)"/>
+    <use xlink:href="#pinheiro" transform="translate(1217 743) scale(0.48 0.54)"/>
+    <use xlink:href="#pinheiro" transform="translate(1226 742) scale(0.60 0.56)"/>
+    <use xlink:href="#pinheiro" transform="translate(1237 741) scale(0.34 0.43)"/>
+    <use xlink:href="#pinheiro" transform="translate(1248 739) scale(0.29 0.38)"/>
+    <use xlink:href="#pinheiro" transform="translate(1255 738) scale(0.45 0.43)"/>
+    <use xlink:href="#pinheiro" transform="translate(1266 737) scale(0.49 0.67)"/>
+    <use xlink:href="#pinheiro" transform="translate(1275 736) scale(0.46 0.52)"/>
+    <use xlink:href="#pinheiro" transform="translate(1286 734) scale(0.49 0.74)"/>
+    <use xlink:href="#pinheiro" transform="translate(1297 733) scale(0.25 0.25)"/>
+    <use xlink:href="#pinheiro" transform="translate(1389 724) scale(0.64 0.78)"/>
+    <use xlink:href="#pinheiro" transform="translate(1401 721) scale(0.75 0.81)"/>
+    <use xlink:href="#pinheiro" transform="translate(1409 720) scale(1.13 1.39)"/>
+    <use xlink:href="#pinheiro" transform="translate(1420 717) scale(1.32 1.33)"/>
+    <use xlink:href="#pinheiro" transform="translate(1429 715) scale(1.09 1.03)"/>
+    <use xlink:href="#pinheiro" transform="translate(1443 712) scale(0.80 1.06)"/>
+    <use xlink:href="#pinheiro" transform="translate(1450 711) scale(1.36 1.55)"/>
+    <use xlink:href="#pinheiro" transform="translate(1460 708) scale(1.26 1.16)"/>
+    <use xlink:href="#pinheiro" transform="translate(1474 705) scale(0.79 0.89)"/>
+    <use xlink:href="#pinheiro" transform="translate(1485 703) scale(1.12 1.23)"/>
+    <use xlink:href="#pinheiro" transform="translate(1495 701) scale(1.31 1.32)"/>
+    <use xlink:href="#pinheiro" transform="translate(1507 698) scale(1.15 1.22)"/>
+    <use xlink:href="#pinheiro" transform="translate(1520 695) scale(1.63 1.52)"/>
+    <use xlink:href="#pinheiro" transform="translate(1530 693) scale(1.38 1.37)"/>
+    <use xlink:href="#pinheiro" transform="translate(1538 691) scale(1.57 1.50)"/>
+    <use xlink:href="#pinheiro" transform="translate(1546 689) scale(0.78 0.84)"/>
+    <use xlink:href="#pinheiro" transform="translate(1556 687) scale(1.60 1.50)"/>
+    <use xlink:href="#pinheiro" transform="translate(1568 685) scale(1.02 0.94)"/>
+    <use xlink:href="#pinheiro" transform="translate(1581 682) scale(1.35 1.31)"/>
+    <use xlink:href="#pinheiro" transform="translate(1588 680) scale(0.89 0.98)"/>
+    <use xlink:href="#pinheiro" transform="translate(1600 678) scale(1.28 1.42)"/>
+  </g>
+  <g transform="translate(1326 721)">
+    <path d="M-40 0v-32l21-21h56l18 21v32Z" fill="#211731"/>
+    <path d="M-45-28l26-30h52l28 30H10l-29-23-20 23Z" fill="#100f28"/>
+    <path d="M-45-28l26-30h52l-51 3Z" fill="#c592bb"/>
+    <path fill="#110e29" d="M17-52v-17h10v25M-25 0v-26h12V0"/>
+    <path fill="#ffcc87" d="M-23-23h8v12h-8ZM-34-22h5v9h-5ZM-8-22h5v9h-5ZM16-19h9v10h-9ZM29-19h9v10h-9ZM-22-37h6v6h-6Z"/>
+    <ellipse rx="69" ry="39" cy="-17" fill="url(#luz)" opacity=".48"/>
+    <path d="M22-73q-25-16 2-29t-2-24q38 13 6 24T22-73" fill="#c392d8" opacity=".29"/>
+  </g>
+  <path d="M1600 673q-83 13-163 30l-41 13-100 4-63 9-110 36 477 12Z" fill="#12132f"/>
+  <path d="M1240 765l360 12v26l-122 9-57-17-94-5-49-17zM0 767l170-10-40 44-53 32-77-2" fill="#181335" opacity=".66"/>
+  <g fill="#ffc99a">
+    <path d="M1298 778l10 -1 -7 2z" opacity=".6"/>
+    <path d="M1297 773l28 -1 -19 3z" opacity=".2"/>
+    <path d="M1311 806l21 -1 -18 2z" opacity=".7"/>
+    <path d="M1292 799l37 -1 -13 2z" opacity=".6"/>
+    <path d="M1309 826l18 -1 -12 3z" opacity=".6"/>
+    <path d="M1282 776l38 -1 -5 3z" opacity=".7"/>
+    <path d="M1298 819l37 -1 -36 3z" opacity=".3"/>
+    <path d="M1308 821l39 -1 -17 1z" opacity=".4"/>
+    <path d="M1293 821l31 -1 -23 2z" opacity=".5"/>
+    <path d="M1288 780l33 -1 -29 3z" opacity=".5"/>
+    <path d="M1329 816l19 -1 -16 1z" opacity=".5"/>
+    <path d="M1322 816l19 -1 -11 2z" opacity=".7"/>
+    <path d="M1340 798l4 -1 -3 2z" opacity=".7"/>
+    <path d="M1327 800l11 -1 -3 2z" opacity=".6"/>
+    <path d="M1316 798l27 -1 -13 2z" opacity=".3"/>
+    <path d="M1314 798l7 -1 -4 1z" opacity=".3"/>
+    <path d="M1305 794l42 -1 -11 1z" opacity=".6"/>
+    <path d="M1312 810l36 -1 -33 2z" opacity=".7"/>
+  </g>
+  <rect y="748" width="1600" height="252" fill="url(#sombra)"/>
+  <g fill="#0d0e28">
+    <path d="M0 641l64 65 134 72-198 33ZM1600 587l-91 76-110 75 70 19 131 38z"/>
+    <use xlink:href="#pinheiro" transform="translate(0 695) scale(1.10 1.17)"/>
+    <use xlink:href="#pinheiro" transform="translate(12 702) scale(0.94 0.91)"/>
+    <use xlink:href="#pinheiro" transform="translate(24 708) scale(1.30 1.53)"/>
+    <use xlink:href="#pinheiro" transform="translate(36 715) scale(1.00 0.96)"/>
+    <use xlink:href="#pinheiro" transform="translate(53 725) scale(0.94 1.34)"/>
+    <use xlink:href="#pinheiro" transform="translate(73 736) scale(0.62 0.62)"/>
+    <use xlink:href="#pinheiro" transform="translate(86 743) scale(1.18 1.60)"/>
+    <use xlink:href="#pinheiro" transform="translate(98 750) scale(1.11 1.46)"/>
+    <use xlink:href="#pinheiro" transform="translate(111 757) scale(0.60 0.91)"/>
+    <use xlink:href="#pinheiro" transform="translate(128 767) scale(0.53 0.77)"/>
+    <use xlink:href="#pinheiro" transform="translate(142 775) scale(1.51 1.54)"/>
+    <use xlink:href="#pinheiro" transform="translate(1445 772) scale(1.21 1.55)"/>
+    <use xlink:href="#pinheiro" transform="translate(1463 763) scale(1.28 1.86)"/>
+    <use xlink:href="#pinheiro" transform="translate(1477 756) scale(1.11 1.42)"/>
+    <use xlink:href="#pinheiro" transform="translate(1495 747) scale(0.94 0.92)"/>
+    <use xlink:href="#pinheiro" transform="translate(1516 736) scale(0.77 1.09)"/>
+    <use xlink:href="#pinheiro" transform="translate(1529 729) scale(1.07 1.05)"/>
+    <use xlink:href="#pinheiro" transform="translate(1547 720) scale(0.68 0.89)"/>
+    <use xlink:href="#pinheiro" transform="translate(1566 710) scale(1.06 1.43)"/>
+    <use xlink:href="#pinheiro" transform="translate(1587 700) scale(1.06 1.52)"/>
+    <use xlink:href="#pinheiro" transform="translate(1599 693) scale(1.62 1.54)"/>
+  </g>
+  <g fill="#080b20">
+    <path d="M0 760Q130 851 307 873L598 1000H0ZM1600 766q-69 76-154 90l-141 33-80 54-126 57h501Z"/>
+    <use xlink:href="#pinheiro" transform="translate(0 798) scale(1.29 1.56)"/>
+    <use xlink:href="#pinheiro" transform="translate(17 805) scale(2.00 2.35)"/>
+    <use xlink:href="#pinheiro" transform="translate(33 811) scale(1.62 2.45)"/>
+    <use xlink:href="#pinheiro" transform="translate(49 818) scale(1.51 1.52)"/>
+    <use xlink:href="#pinheiro" transform="translate(75 828) scale(2.09 2.24)"/>
+    <use xlink:href="#pinheiro" transform="translate(91 834) scale(1.14 1.13)"/>
+    <use xlink:href="#pinheiro" transform="translate(121 846) scale(1.25 1.19)"/>
+    <use xlink:href="#pinheiro" transform="translate(138 853) scale(1.47 1.54)"/>
+    <use xlink:href="#pinheiro" transform="translate(166 864) scale(1.35 1.38)"/>
+    <use xlink:href="#pinheiro" transform="translate(183 871) scale(1.02 1.37)"/>
+    <use xlink:href="#pinheiro" transform="translate(211 882) scale(0.48 0.70)"/>
+    <use xlink:href="#pinheiro" transform="translate(226 888) scale(0.42 0.42)"/>
+    <use xlink:href="#pinheiro" transform="translate(246 896) scale(0.36 0.36)"/>
+    <use xlink:href="#pinheiro" transform="translate(270 906) scale(0.30 0.28)"/>
+    <use xlink:href="#pinheiro" transform="translate(1300 940) scale(0.31 0.33)"/>
+    <use xlink:href="#pinheiro" transform="translate(1330 927) scale(0.28 0.39)"/>
+    <use xlink:href="#pinheiro" transform="translate(1349 919) scale(0.80 0.87)"/>
+    <use xlink:href="#pinheiro" transform="translate(1371 910) scale(0.72 1.01)"/>
+    <use xlink:href="#pinheiro" transform="translate(1396 900) scale(1.30 1.28)"/>
+    <use xlink:href="#pinheiro" transform="translate(1414 892) scale(1.14 1.11)"/>
+    <use xlink:href="#pinheiro" transform="translate(1438 882) scale(1.12 1.50)"/>
+    <use xlink:href="#pinheiro" transform="translate(1457 874) scale(1.91 1.81)"/>
+    <use xlink:href="#pinheiro" transform="translate(1484 863) scale(1.11 1.23)"/>
+    <use xlink:href="#pinheiro" transform="translate(1508 853) scale(1.51 2.18)"/>
+    <use xlink:href="#pinheiro" transform="translate(1536 841) scale(2.26 2.29)"/>
+    <use xlink:href="#pinheiro" transform="translate(1554 833) scale(1.38 1.97)"/>
+    <use xlink:href="#pinheiro" transform="translate(1572 826) scale(1.62 1.97)"/>
+    <use xlink:href="#pinheiro" transform="translate(30 900) scale(3.8 5.1)"/>
+    <use xlink:href="#pinheiro" transform="translate(1553 907) scale(3.9 4.6)"/>
+  </g>
+</svg>
+</svg>

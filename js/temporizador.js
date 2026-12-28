@@ -12,6 +12,7 @@ class Temporizador {
   iniciar() {
     if (this.rodando) return;
     if (this.restanteMs === 0) this.reiniciar();
+    this.pausado = false;
     this.fim = Date.now() + this.restanteMs;
     this.atualizar();
   }
@@ -19,6 +20,7 @@ class Temporizador {
   pausar() {
     if (!this.rodando) return;
     this.atualizar();
+    this.pausado = this.restanteMs > 0;
     this.parar();
   }
 
@@ -29,6 +31,7 @@ class Temporizador {
 
   reiniciar(modo = this.modo) {
     this.parar();
+    this.pausado = false;
     this.modo = modo;
     this.duracao = CONFIGURACOES.tempos[modo];
     this.restanteMs = this.duracao * 1000;

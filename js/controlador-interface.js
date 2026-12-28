@@ -27,13 +27,13 @@ class ControladorInterface {
     const tempo = Utilitarios.formatarTempo(segundos);
     this.tempo.textContent = tempo;
     this.progresso.style.strokeDashoffset = (100 * segundos) / total;
+    this.progresso.classList.toggle("inicio", segundos === total);
     document.title = `${tempo} · ConcentraMais`;
   }
 
   atualizarControles(temporizador) {
-    const { rodando, modo, restanteMs, duracao } = temporizador;
+    const { rodando, modo, restanteMs, pausado } = temporizador;
     const concluido = restanteMs === 0;
-    const pausado = !rodando && !concluido && restanteMs < duracao * 1000;
     const estadoRodando = modo === "foco" ? "Em foco" : "Em pausa";
     document.documentElement.dataset.modo = modo;
     for (const botao of this.modos) {
@@ -57,6 +57,10 @@ class ControladorInterface {
     this.shuffle.disabled = !this.musica.checked;
   }
 
+  mostrarFaixa(faixa) {
+    document.querySelector("#faixa").textContent = `${faixa.titulo} · HoliznaCC0`;
+  }
+
   avisar(texto) {
     document.querySelector("#aviso").textContent = texto;
   }
@@ -67,7 +71,9 @@ class ControladorInterface {
       ? "Histórico indisponível. Os dados desta aba são temporários. Exporte antes de sair."
       : "";
     document.querySelector("#sessoes-hoje").textContent = dados.sessoesHoje;
-    document.querySelector("#tempo-hoje").textContent = formatar(dados.tempoTotalHoje);
+    const tempoHoje = formatar(dados.tempoTotalHoje);
+    document.querySelector("#tempo-hoje").textContent = tempoHoje;
+    document.querySelector("#resumo-hoje").textContent = tempoHoje;
     document.querySelector("#sequencia-atual").textContent = dados.sequenciaAtual;
     document.querySelector("#total-sessoes").textContent = dados.totalSessoes;
     document.querySelector("#tempo-total").textContent = formatar(dados.tempoTotalGeral);
