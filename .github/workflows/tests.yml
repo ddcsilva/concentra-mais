@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 jobs:
-  chromium:
+  playwright:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -20,5 +20,5 @@ jobs:
         with:
           node-version: 24
       - run: npm ci --ignore-scripts
-      - run: npx playwright install --with-deps chromium --only-shell
-      - run: npm test
+      - run: npx playwright install --with-deps chromium firefox --only-shell
+      - run: npm test -- --browser=chromium --browser=firefox
