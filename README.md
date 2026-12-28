@@ -1,13 +1,13 @@
 # ConcentraMais
 
-[![Browser tests](https://github.com/ddcsilva/ConcentraMais/actions/workflows/tests.yml/badge.svg)](https://github.com/ddcsilva/ConcentraMais/actions/workflows/tests.yml)
+[![Browser tests](https://github.com/ddcsilva/concentra-mais/actions/workflows/tests.yml/badge.svg)](https://github.com/ddcsilva/concentra-mais/actions/workflows/tests.yml)
 ![JavaScript](https://img.shields.io/badge/JavaScript-57606A?style=flat)
 ![HTML](https://img.shields.io/badge/HTML-57606A?style=flat)
 ![CSS](https://img.shields.io/badge/CSS-57606A?style=flat)
 
 ConcentraMais is a Pomodoro timer with a Brazilian Portuguese interface. Work in 25-minute sessions, take a short or long break, and see how many days in a row you have focused. Your history stays in your browser.
 
-[Try the timer](https://ddcsilva.github.io/ConcentraMais/) · [Run locally](#getting-started) · [Report an issue](https://github.com/ddcsilva/ConcentraMais/issues)
+[Try the timer](https://ddcsilva.github.io/concentra-mais/) · [Run locally](#getting-started) · [Report an issue](https://github.com/ddcsilva/concentra-mais/issues)
 
 ![A focus session with 15 minutes and 17 seconds left, 75 minutes of completed focus today and Calm Currents playing](docs/foco.png)
 
@@ -43,8 +43,8 @@ Use the speaker button to mute or restore the start, pause and finish sounds ind
 Use a modern browser with JavaScript enabled. Open [index.html](index.html) directly or serve the repository with Python 3 for a consistent storage origin and access to browser permissions.
 
 ```sh
-git clone https://github.com/ddcsilva/ConcentraMais.git
-cd ConcentraMais
+git clone https://github.com/ddcsilva/concentra-mais.git
+cd concentra-mais
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
@@ -73,11 +73,11 @@ npm test
 
 On Linux hosts missing browser libraries, use `npx playwright install --with-deps chromium firefox --only-shell` for the installation step. To contribute, open an issue or submit a pull request with a reproducible example and the relevant tests.
 
-For Safari, run the [Safari smoke test](https://github.com/ddcsilva/ConcentraMais/actions/workflows/safari.yml) manually in GitHub Actions. It uses Apple's SafariDriver on macOS to check all three modes, pause and resume, reset, timer sounds, completion, persistence after reload, the weekly chart and dialogs. It shortens one focus session to two seconds in the test browser only.
+For Safari, run the [Safari smoke test](https://github.com/ddcsilva/concentra-mais/actions/workflows/safari.yml) manually in GitHub Actions. It uses Apple's SafariDriver on macOS to check all three modes, pause and resume, reset, timer sounds, completion, persistence after reload, the weekly chart and dialogs. It shortens one focus session to two seconds in the test browser only.
 
 ## Origin and credits
 
-[Danilo Silva](https://github.com/ddcsilva) developed ConcentraMais as an educational portfolio project. The [first layout](https://github.com/ddcsilva/ConcentraMais/blob/6076423/src/index.html) describes its educational purpose, and the [original README](https://github.com/ddcsilva/ConcentraMais/blob/c0872ff/README.md) documents the initial timer and music controls. The repository history identifies no specific course, tutorial or article as its source.
+[Danilo Silva](https://github.com/ddcsilva) developed ConcentraMais as an educational portfolio project. The [first layout](https://github.com/ddcsilva/concentra-mais/blob/6076423/src/index.html) describes its educational purpose, and the [original README](https://github.com/ddcsilva/concentra-mais/blob/c0872ff/README.md) documents the initial timer and music controls. The repository history identifies no specific course, tutorial or article as its source.
 
 - The Pomodoro Technique was created by Francesco Cirillo.
 - [Kenney](https://kenney.nl/) created the [timer sound effects](#timer-sound-effects).
@@ -115,4 +115,4 @@ The MP3 files retain their original audio and metadata. The player adjusts volum
 sha256sum -c sons/lofi/SHA256SUMS sons/alertas/SHA256SUMS
 ```
 
-[Earlier versions](https://github.com/ddcsilva/ConcentraMais/blob/7011ea3/README.md#music-credits-and-license-evidence) credited Pixabay and FASSounds. Those files are no longer part of the current playlist.
+[Earlier versions](https://github.com/ddcsilva/concentra-mais/blob/7011ea3/README.md#music-credits-and-license-evidence) credited Pixabay and FASSounds. Those files are no longer part of the current playlist.
